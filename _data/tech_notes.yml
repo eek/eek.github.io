@@ -18,8 +18,8 @@
     title: "Microduck bipedal robot"
     body: "A real 25 cm, 800 g bipedal robot with 15 motors, camera, depth LiDAR, and an open reinforcement learning stack. People went wild for it at the $399 launch price (over 10,000 units sold in the first week and rumored past 20,000 since). I preordered one myself: there is no live order status page yet, and estimated shipping is 4 - 6 months, which could easily slip given the backlog."
     links:
-      - label: "Pollen Robotics"
-        url: "https://pollen-robotics.com/"
+      - label: "Microduck page"
+        url: "https://pollen-robotics.com/microduck/"
 
   - id: mujoco
     match: "MuJoCo"
@@ -166,8 +166,8 @@
     title: "Weight-Space Programming"
     body: "Directly inspired by Weight-Space Programming, introduced by MIT CSAIL researchers Rikiya Takehi, Jayden Teoh, Alex Zhang, and Omar Khattab in their viral November 2, 2026 post showing LLMs can natively read and write neural network weights instead of starting from random noise. It sparked rapid follow ups including Looped Weight-Space Programming and Language Models Can Rewrite Their Own Weights."
     links:
-      - label: "arXiv:2611.05341"
-        url: "https://arxiv.org/abs/2611.05341"
+      - label: "Sparks of Weight-Space Programming"
+        url: "https://rikiyat.github.io/blog/weight-space-programming/"
 
   - id: bloated-hashes
     match: "LLMs are too bloated with random facts and memorized hashes"
@@ -187,7 +187,7 @@
     category: product
     tag: "REAL PRODUCT"
     title: "Pi, Freehand, and Harness Adapters"
-    body: "Pi (pi.dev) is a real open source coding agent harness by Mario Zechner whose motto is \"There are many agent harnesses, but this one is yours.\" Minimal harnesses keep beating bloated first party ones: the December 2026 Freehand paper (giving a model just a shell, memory, and a meter) beat Codex, Claude Code, and Gemini CLI in all 11 settings by 5.1 points at 49% lower cost. Hugging Face also launched Harness Adapters to fine tune models directly for specific harnesses."
+    body: "Pi (pi.dev) is a real open source coding agent harness by Mario Zechner whose motto is \"There are many agent harnesses, but this one is yours.\" Minimal harnesses keep punching above heavyweight first party ones: Pi outscored Codex at lower cost on GPT-6-astra, and the December 2026 Freehand paper pushed minimalism even further (shell, memory, meter), beating every tested harness including Pi, Codex, Claude Code, and Gemini CLI across all 11 settings by 5.1 points at 49% lower cost. Hugging Face also launched Harness Adapters to fine tune models directly for specific harnesses."
     links:
       - label: "pi.dev"
         url: "https://pi.dev/"
@@ -260,7 +260,7 @@
     category: hardware
     tag: "REAL HARDWARE"
     title: "Russia's Geran-5 jet strike drone"
-    body: "A real jet powered one way attack drone / small cruise missile built at Alabuga (roughly 4 - 6 m long, ~3 m straight low wings, 90 kg warhead, 450 - 600 km/h cruise, 1,000 km range). Ukraine's HUR published full forensic component teardowns for both the initial Geran-5 and the updated 93 component Geran-5 K5-K variant."
+    body: "A real jet powered one way attack drone / small cruise missile built at Alabuga (4 - 6.5 m long across K5-K and base variants, ~3 m straight low wings, 90 kg warhead, 450 - 600 km/h cruise, 1,000 km range). Ukraine's HUR published full forensic component teardowns for both the initial Geran-5 and the updated 93 component Geran-5 K5-K variant."
     links:
       - label: "HUR Geran-5 K5-K (93 parts)"
         url: "https://war-sanctions.gur.gov.ua/en/page-geran-5-k5k"
