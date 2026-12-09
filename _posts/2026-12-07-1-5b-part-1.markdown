@@ -24,7 +24,7 @@ He pre-ordered it almost half a year ago and while waiting for it to arrive he p
 
 He was ready for its arrival.
 
-Dan was a passionate geek, and ever since AI could write his whole code, he started working on more side projects, one more challenging than the others. He was the maintainer of hundreds of fine-tuned open-source abliterated models, loved building custom WebGPU kernels, and making models accessible to anyone, no matter if they owned an Nvidia, AMD, or Intel GPU card. He got touched by a dad in Poland that managed to make a viral campaign around his daughter's school play using his models running on an old AMD RX 400.
+Dan was a passionate geek, and ever since AI could write his whole code, he started working on more side projects, one more challenging than the others. He was the maintainer of hundreds of fine-tuned open-source abliterated models, loved building custom WebGPU kernels, and making models accessible to anyone, no matter if they owned an Nvidia, AMD, or Intel GPU card. He got touched by a dad in Poland that managed to make a viral campaign around his daughter's school play using his models running on an old AMD RX 480.
 
 That night, he was working on releasing a new set of abliterated weights for a 35B A4B model that was only 2 months behind the latest frontier closed-source one. He just finished listening to 2 synthetic voices argue about computational neuroscience on his Spotify podcast that he automated from his preprint reading list, where one host told the other host: "If it's 'simple math,' Stephan, why did the authors bury the stability proof in Appendix G?"
 
@@ -168,7 +168,7 @@ So it stopped replaying the clip and started listening along the northern border
 
 Two nights later, the baby was watching microscopic phase distortions bouncing off civilian 4G/5G towers along the northern border. It had turned Ukraine's own mobile network into a giant passive radar that spotted the low-flying jet waves minutes before air defense did.
 
-Twelve jet-powered Geran-5 drones were pushing south toward Kyiv, dark delta wings cutting low through the night air.
+Twelve jet-powered Geran-5 drones were pushing south toward Kyiv, dark straight wings cutting low through the night air.
 
 Jamming was useless and the baby knew that.
 

@@ -5,6 +5,7 @@ layout: default
 {% assign words = content | number_of_words %}
 {% assign mins = words | plus: 239 | divided_by: 240 %}
 {% assign post_topics = page.categories | concat: page.tags | uniq %}
+{% assign post_notes = site.data.tech_notes[page.slug] %}
 
 <div class="page-content wc-container">
     <article class="post">
@@ -19,6 +20,16 @@ layout: default
             {% endif %}
             <span class="post-date">{{ page.date | date: "%b %-d, %Y" }}</span>{% unless page.subtitle contains 'min read' %} | <span class="read-time">{{ mins }} min read</span>{% endunless %}
         </p>
+
+        {% if post_notes and post_notes.size > 0 %}
+        <div class="tn-bar" role="region" aria-label="Technical notes toggle">
+            <label class="tn-switch-label" for="tn-toggle-input">
+                <input id="tn-toggle-input" class="tn-switch" type="checkbox" switch>
+                <span>Tech notes <span class="tn-switch-count">({{ post_notes.size }})</span></span>
+            </label>
+            <span class="tn-bar-hint" data-tn-hint>Off by default for a clean read</span>
+        </div>
+        {% endif %}
 
         {% if page.series %}
           {% assign series_posts = site.posts | where: "series", page.series | reverse %}
@@ -43,10 +54,72 @@ layout: default
         <div class="post-body">
             {{ content }}
         </div>
+
+        {% assign share_url = page.url | prepend: site.baseurl | prepend: site.url %}
+        {% assign share_url_enc = share_url | url_encode %}
+        {% assign share_title_enc = page.title | append: " | " | append: site.title | url_encode %}
+        <section class="share-strip" aria-label="Share this post">
+            <div class="share-strip-head">
+                <p class="share-strip-kicker">Share</p>
+                <p class="share-strip-title">{% if page.categories contains 'sci-fi' %}Enjoyed the story? Pass it along.{% else %}Found this useful? Pass it along.{% endif %}</p>
+            </div>
+            <div class="share-bar">
+                <button type="button" class="share-btn share-native-btn" data-native-share data-share-title="{{ page.title | escape }}" data-share-text="{{ page.description | default: page.subtitle | escape }}" data-share-url="{{ share_url }}" hidden>
+                    <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0-12l-4 4m4-4l4 4M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+                    <span>Share</span>
+                </button>
+                <a class="share-btn share-x" href="https://x.com/intent/tweet?text={{ share_title_enc }}&amp;url={{ share_url_enc }}" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                    <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    <span>X</span>
+                </a>
+                <a class="share-btn share-hn" href="https://news.ycombinator.com/submitlink?u={{ share_url_enc }}&amp;t={{ page.title | url_encode }}" target="_blank" rel="noopener noreferrer" aria-label="Share on Hacker News">
+                    <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M7.6 6.8h2.2l2.2 4.6 2.2-4.6h2.2l-3.3 6.5v3.9h-2.2v-3.9z"/></svg>
+                    <span>HN</span>
+                </a>
+                <a class="share-btn share-reddit" href="https://www.reddit.com/submit?url={{ share_url_enc }}&amp;title={{ page.title | url_encode }}" target="_blank" rel="noopener noreferrer" aria-label="Share on Reddit">
+                    <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.5 12.1a2.1 2.1 0 0 0-3.5-1.5 10.3 10.3 0 0 0-5.4-1.7l1-4.3 3 .7a1.5 1.5 0 1 0 .2-1.1l-3.5-.8a.6.6 0 0 0-.7.4l-1.2 5a10.4 10.4 0 0 0-5.5 1.7 2.1 2.1 0 1 0-2.3 3.4 4.1 4.1 0 0 0-.1.9c0 3.7 4 6.7 9 6.7s9-3 9-6.7c0-.3 0-.6-.1-.9a2.1 2.1 0 0 0 1.6-1.8zM8.7 13.7a1.3 1.3 0 1 1 2.6 0 1.3 1.3 0 0 1-2.6 0zm7.1 3.7a5.4 5.4 0 0 1-7.6 0 .6.6 0 1 1 .8-.8 4.2 4.2 0 0 0 6 0 .6.6 0 1 1 .8.8zm-.5-2.4a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6z"/></svg>
+                    <span>Reddit</span>
+                </a>
+                <a class="share-btn share-li" href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url_enc }}" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                    <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.4 8.7H2.5V20h2.9V8.7zM4 4a1.7 1.7 0 1 0 0 3.4A1.7 1.7 0 0 0 4 4zm16 8.5c0-3.2-1.7-4.7-4.1-4.7-1.9 0-2.7 1-3.2 1.8V8.7H9.8c0 .9 0 11.3 0 11.3h2.9v-6.3c0-.3 0-.7.1-.9.3-.7.9-1.4 1.9-1.4 1.3 0 1.9 1 1.9 2.5V20H20v-7.5z"/></svg>
+                    <span>LinkedIn</span>
+                </a>
+                <button type="button" class="share-btn copy-btn" data-copy-text="{{ share_url }}" aria-label="Copy link to this post">
+                    <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 0 0 7.54.54l2.92-2.92a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 11a5 5 0 0 0-7.54-.54l-2.92 2.92a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                    <span class="copy-label">Copy link</span>
+                </button>
+            </div>
+        </section>
+
+        {% if post_notes and post_notes.size > 0 %}
+        <aside class="tn-outro" aria-label="Technical notes">
+            <div class="tn-outro-copy">
+                <p class="tn-outro-kicker">Under the hood</p>
+                <p class="tn-outro-text" data-tn-outro-text>Want to see which hardware, papers, and attacks are real vs. sci-fi? Turn on Tech Notes to inspect {{ post_notes.size }} annotations.</p>
+            </div>
+            <button type="button" class="tn-outro-btn" data-tn-outro-btn data-active="false">Turn on Tech Notes</button>
+        </aside>
+        <div id="tn-popover-host" class="tn-popover-host"></div>
+        <div id="tn-dock" class="tn-dock" role="region" aria-label="Tech notes controls">
+            <button type="button" class="tn-fab" data-tn-fab aria-label="Turn on Tech Notes">
+                <span class="tn-fab-icon" aria-hidden="true">i</span>
+                <span>Tech notes</span>
+            </button>
+            <div class="tn-stepper" data-tn-stepper hidden>
+                <span class="tn-dock-dot" aria-hidden="true"></span>
+                <span class="tn-dock-status" data-tn-dock-status>{{ post_notes.size }} notes</span>
+                <button type="button" class="tn-dock-btn" data-tn-prev aria-label="Previous note">&lsaquo;</button>
+                <button type="button" class="tn-dock-btn" data-tn-next aria-label="Next note">&rsaquo;</button>
+                <button type="button" class="tn-dock-btn tn-dock-off" data-tn-off aria-label="Turn off Tech Notes">Off</button>
+            </div>
+        </div>
+        <script type="application/json" id="eek-tech-notes-data">{{ post_notes | jsonify }}</script>
+        <script src="{{ site.baseurl }}/assets/js/tech-notes.js" defer></script>
+        {% endif %}
         <script src="{{ site.baseurl }}/assets/js/read-progress.js" defer></script>
 
+        {% if post_topics.size > 0 %}
         <div class="post-actions">
-            {% if post_topics.size > 0 %}
             <div class="post-tags-bar" aria-label="Topics">
                 {% for topic in post_topics %}
                   {% if topic == 'sci-fi' %}
@@ -56,9 +129,8 @@ layout: default
                   {% endif %}
                 {% endfor %}
             </div>
-            {% endif %}
-            <button type="button" class="copy-btn" data-copy-text="{{ page.url | prepend: site.baseurl | prepend: site.url }}" aria-label="Copy link to this post">Copy link</button>
         </div>
+        {% endif %}
 
         {% if page.categories contains 'sci-fi' %}
           {% include newsletter.html heading="Want to know when the next part drops?" subtext="Get new sci-fi chapters and occasional technical notes straight to your inbox." %}

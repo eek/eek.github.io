@@ -16,6 +16,9 @@
         <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/main.css">
         <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/robot-family.css">
         <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/cookie-consent.css">
+        {% if page.slug and site.data.tech_notes[page.slug] %}
+        <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/tech-notes.css">
+        {% endif %}
 
         <!-- Google Analytics (GA4) -->
         {% include google-analytics.html %}
@@ -69,17 +72,31 @@
                 btn.addEventListener('click', function () {
                     var text = btn.getAttribute('data-copy-text');
                     if (!text || !navigator.clipboard) return;
-                    var orig = btn.textContent;
+                    var labelEl = btn.querySelector('.copy-label') || btn;
+                    var orig = labelEl.textContent;
                     navigator.clipboard.writeText(text).then(function () {
-                        btn.textContent = 'Copied!';
+                        labelEl.textContent = 'Copied!';
                         btn.classList.add('is-copied');
                         setTimeout(function () {
-                            btn.textContent = orig;
+                            labelEl.textContent = orig;
                             btn.classList.remove('is-copied');
                         }, 1800);
                     });
                 });
             });
+
+            if (navigator.share) {
+                document.querySelectorAll('[data-native-share]').forEach(function (btn) {
+                    btn.hidden = false;
+                    btn.addEventListener('click', function () {
+                        navigator.share({
+                            title: btn.getAttribute('data-share-title') || document.title,
+                            text: btn.getAttribute('data-share-text') || '',
+                            url: btn.getAttribute('data-share-url') || window.location.href
+                        }).catch(function () {});
+                    });
+                });
+            }
 
             var meta = document.querySelector('meta[name="color-scheme"]');
             var mql = window.matchMedia('(prefers-color-scheme: dark)');

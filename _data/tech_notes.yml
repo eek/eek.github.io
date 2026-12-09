@@ -1,0 +1,375 @@
+1-5b-part-1:
+  - id: pollen-robotics
+    match: "Pollen Robotics"
+    occurrence: 1
+    category: product
+    tag: "REAL PRODUCT"
+    title: "Pollen Robotics (Hugging Face)"
+    body: "French open source robotics company acquired by Hugging Face, known for building accessible humanoid and desktop robots with open hardware and software stacks."
+    links:
+      - label: "Pollen Robotics"
+        url: "https://pollen-robotics.com/"
+
+  - id: microduck
+    match: "Microduck"
+    occurrence: 1
+    category: hardware
+    tag: "REAL HARDWARE"
+    title: "Microduck bipedal robot"
+    body: "A real 25 cm, 800 g bipedal robot with 15 motors, camera, depth LiDAR, and an open reinforcement learning stack. People went wild for it at the $399 launch price (over 10,000 units sold in the first week and rumored past 20,000 since). I preordered one myself: there is no live order status page yet, and estimated shipping is 4 - 6 months, which could easily slip given the backlog."
+    links:
+      - label: "Pollen Robotics"
+        url: "https://pollen-robotics.com/"
+
+  - id: mujoco
+    match: "MuJoCo"
+    occurrence: 1
+    category: product
+    tag: "REAL PRODUCT"
+    title: "MuJoCo physics simulator"
+    body: "DeepMind's open source rigid body physics engine and the long standing standard for training walking and manipulation policies before transferring them to physical robots."
+    links:
+      - label: "MuJoCo"
+        url: "https://mujoco.org/"
+
+  - id: genesis
+    match: "Genesis"
+    occurrence: 1
+    category: tech
+    tag: "REAL TECH"
+    title: "Genesis physics platform"
+    body: "An open source GPU accelerated physics platform designed to simulate thousands of robotics environments in parallel at extreme speed for reinforcement learning."
+    links:
+      - label: "Genesis on GitHub"
+        url: "https://github.com/Genesis-Embodied-AI/Genesis"
+
+  - id: nvidia-newton
+    match: "NVIDIA Newton"
+    occurrence: 1
+    category: product
+    tag: "REAL PRODUCT"
+    title: "NVIDIA Newton"
+    body: "An open source, GPU accelerated robotics physics engine developed jointly by NVIDIA, Google DeepMind, and Disney Research for high precision physical AI simulation."
+    links:
+      - label: "NVIDIA Newton"
+        url: "https://developer.nvidia.com/newton-physics"
+
+  - id: abliteration
+    match: "abliterated models"
+    occurrence: 1
+    category: tech
+    tag: "REAL TECH"
+    title: "Abliterated open weights"
+    body: "Abliteration is a real weight editing method for open models. Researchers locate the narrow direction in a model's residual stream that triggers refusals and project it out, stripping guardrails without running a full fine tune."
+    links:
+      - label: "Arditi et al. (2024)"
+        url: "https://arxiv.org/abs/2406.11717"
+
+  - id: webgpu-kernels
+    match: "WebGPU kernels"
+    occurrence: 1
+    category: tech
+    tag: "REAL TECH"
+    title: "WebGPU kernels and Joshua Lochner"
+    body: "Custom WebGPU compute shaders let neural networks run locally at near native GPU speed inside a regular browser across NVIDIA, AMD, and Intel hardware. Shoutout to Joshua Lochner (Xenova), creator of Transformers.js at Hugging Face, who has been shipping WebGPU kernels and pushing browser ML forward at a wild pace. Worth a follow."
+    links:
+      - label: "Joshua Lochner on X"
+        url: "https://x.com/xenovacom"
+      - label: "LinkedIn"
+        url: "https://www.linkedin.com/in/xenova"
+      - label: "GitHub"
+        url: "https://github.com/xenova"
+
+  - id: amd-rx-480
+    match: "AMD RX 480"
+    occurrence: 1
+    category: hardware
+    tag: "REAL HARDWARE"
+    title: "AMD Radeon RX 480"
+    body: "One of the most popular consumer crypto mining GPUs of the 2017 - 2018 boom. With custom memory timing straps and a BIOS mod, a cheap RX 480 reliably pulled 27 - 31 MH/s on Ethereum, which is why millions of them are still kicking around in dusty home rigs today."
+    source: "Polaris 10 (2016), 8 GB GDDR5"
+
+  - id: qwen-35b
+    match: "35B A4B"
+    occurrence: 1
+    category: product
+    tag: "REAL PRODUCT"
+    title: "Sparse MoE local models (Qwen 4 era)"
+    body: "A nod to Alibaba's December 2026 Qwen4-35B-A3B release (35B total parameters, ~3B active per token, Apache 2.0, 1M context) and contemporary A4B sparse Mixture of Experts models. Keeping active parameters tiny lets a frontier class open model fly on home hardware."
+    source: "Qwen4-35B-A3B (Dec 2026) / March 2027 extrapolation"
+
+  - id: spotify-podcast
+    match: "Spotify podcast"
+    occurrence: 1
+    category: easter
+    tag: "EASTER EGG"
+    title: "Yes, this podcast is actually real"
+    body: "That automated preprint podcast is a real Spotify show hosted by two AI voices named Stephan and Radu (me). We literally generate it on Stephan's home NAS with an eGPU wired over an M.2 NVMe to OCuLink SFF-8611 PCIe 5.0 x4 adapter (JMT ADT-K993G-BK7)."
+    links:
+      - label: "Listen on Spotify"
+        url: "https://open.spotify.com/show/4a5Qg3WztoyLFxF73iJwNY"
+
+  - id: jepa
+    match: "JEPA world model"
+    occurrence: 1
+    category: research
+    tag: "REAL RESEARCH"
+    title: "Joint Embedding Predictive Architecture"
+    body: "Standard video models waste huge compute trying to predict raw pixels like flickering dust or static. An action conditioned JEPA (championed by Yann LeCun) predicts future states in abstract latent space instead, modeling gravity, trajectories, and intent. Its classic failure mode is representation collapse: the encoder maps every frame to the exact same constant vector so prediction loss hits zero, which is the deep learning twin of the Dark Room problem."
+    source: "LeCun (2022) / VICReg / LeJEPA / VISReg"
+
+  - id: nan-collapse
+    match: "collapsing to NaNs"
+    occurrence: 1
+    category: tech
+    tag: "REAL TECH"
+    title: "NaN loss collapse"
+    body: "Not a Number (NaN) is one of the most maddening everyday failures in ML training. When gradients explode past float16 or bfloat16 limits into infinity, or vanish and divide by zero in a normalization step, a single NaN poisons every weight on the next update and kills an entire overnight run."
+    source: "Everyday deep learning pain"
+
+  - id: kan-kernel
+    match: "KAN kernel"
+    occurrence: 1
+    category: research
+    tag: "REAL RESEARCH"
+    title: "Kolmogorov Arnold Networks (KANs)"
+    body: "KANs blew up across ML Twitter a year ago because they replace fixed neuron activations with learnable B-spline curves on every edge. That makes updates localized (promising for continual learning and discovering clean physics equations with smaller models), though custom spline math runs brutally slow on GPUs built for dense matrix multiplication."
+    links:
+      - label: "awesome-kan on GitHub"
+        url: "https://github.com/mintisan/awesome-kan"
+
+  - id: fast-weights
+    match: "fast-weights memory loop"
+    occurrence: 1
+    category: research
+    tag: "REAL RESEARCH"
+    title: "Fast weights and test time training"
+    body: "Instead of freezing weights after training, fast weight architectures (such as Titans, Test Time Training, and DeltaNet) keep a tiny memory network that updates its weights live during inference using a surprise gradient. The catch is memory interference: learn too fast and new updates overwrite earlier skills."
+    source: "Hinton & Plaut / Schmidhuber / TTT / Titans"
+
+  - id: dark-room
+    match: "The Dark Room Trap"
+    occurrence: 1
+    category: research
+    tag: "REAL RESEARCH"
+    title: "The Dark Room Problem"
+    body: "The arXiv title is fictional, while the paradox is real. Under Karl Friston's Free Energy Principle, an agent whose sole objective is minimizing surprise should sit still in a dark, quiet room forever so prediction error drops to zero. Flip the sign to chase high error and it gets hypnotized by random static (the Noisy TV problem). Jürgen Schmidhuber's compression progress escapes both by rewarding the drop in error rather than raw error."
+    links:
+      - label: "Sun & Firestone (TiCS 2020)"
+        url: "https://doi.org/10.1016/j.tics.2020.02.006"
+
+  - id: weight-space
+    match: "can you write some weights yourself"
+    occurrence: 1
+    category: research
+    tag: "REAL RESEARCH"
+    title: "Weight-Space Programming"
+    body: "Directly inspired by Weight-Space Programming, introduced by MIT CSAIL researchers Rikiya Takehi, Jayden Teoh, Alex Zhang, and Omar Khattab in their viral November 2, 2026 post showing LLMs can natively read and write neural network weights instead of starting from random noise. It sparked rapid follow ups including Looped Weight-Space Programming and Language Models Can Rewrite Their Own Weights."
+    links:
+      - label: "arXiv:2611.05341"
+        url: "https://arxiv.org/abs/2611.05341"
+
+  - id: bloated-hashes
+    match: "LLMs are too bloated with random facts and memorized hashes"
+    occurrence: 1
+    category: research
+    tag: "REAL RESEARCH"
+    title: "Karpathy on memorized SHA hashes"
+    body: "Direct nod to Andrej Karpathy's point that current models burn most of their parameter budget acting as noisy databases for random internet trivia instead of pure thinking."
+    quote: "\"Current models are wasting a ton of capacity remembering stuff that doesn't matter, like they remember SHA hashes... we just need to get to the cognitive core, and I think the cognitive core can be extremely small.\""
+    links:
+      - label: "Watch at 27:18"
+        url: "https://youtu.be/hM_h0UA7upI?t=1638"
+
+  - id: pi-harness
+    match: "Pi harness"
+    occurrence: 1
+    category: product
+    tag: "REAL PRODUCT"
+    title: "Pi, Freehand, and Harness Adapters"
+    body: "Pi (pi.dev) is a real open source coding agent harness by Mario Zechner whose motto is \"There are many agent harnesses, but this one is yours.\" Minimal harnesses keep beating bloated first party ones: the December 2026 Freehand paper (giving a model just a shell, memory, and a meter) beat Codex, Claude Code, and Gemini CLI in all 11 settings by 5.1 points at 49% lower cost. Hugging Face also launched Harness Adapters to fine tune models directly for specific harnesses."
+    links:
+      - label: "pi.dev"
+        url: "https://pi.dev/"
+      - label: "Freehand paper"
+        url: "https://arxiv.org/pdf/2612.02442v1"
+      - label: "HF Harness Adapters"
+        url: "https://huggingface.co/blog/harness-hub/harness-adapters"
+
+  - id: plasticity-gate
+    match: "plasticity gate"
+    occurrence: 1
+    category: research
+    tag: "REAL RESEARCH"
+    title: "Plasticity gating (three factor learning)"
+    body: "A learned modulation switch controlling when and how strongly weights are allowed to update. Biological brains rely on three factor learning rules (pre synaptic activity, post synaptic activity, and a global neuromodulator like dopamine signaling surprise). Without a plasticity gate, every noisy frame overwrites prior memories; keeping Dan's slow spline kernel only on that gate makes it fast enough to run live."
+    source: "Computational neuroscience / three factor rules"
+
+  - id: andrej-karpathy
+    match: "Andrej Karpathy"
+    occurrence: 1
+    category: research
+    tag: "REAL RESEARCH"
+    title: "Andrej Karpathy"
+    body: "Former Director of AI at Tesla and OpenAI cofounder, educator behind nanoGPT, and the guy who coined vibe coding and pushed autonomous autoresearch loops. One of the best people in AI to follow if you like clear, first principles engineering."
+    links:
+      - label: "Karpathy on X"
+        url: "https://x.com/karpathy"
+      - label: "YouTube"
+        url: "https://www.youtube.com/@AndrejKarpathy"
+
+  - id: cognitive-core
+    match: "clean cognitive core"
+    occurrence: 1
+    category: research
+    tag: "REAL RESEARCH"
+    title: "The ~1B cognitive core hypothesis"
+    body: "Karpathy argued that stripping memorized trivia out of a network and letting it look facts up externally could shrink general reasoning down to roughly 1 billion parameters, or possibly even smaller."
+    quote: "\"I almost feel like I'm already contrarian by talking about a billion parameter cognitive core and you're outdoing me... I still think that should be enough. Yeah, maybe it can be smaller.\""
+    links:
+      - label: "Watch at 3:23"
+        url: "https://www.youtube.com/watch?v=UldqWmyUap4&t=203s"
+
+  - id: nat-iot
+    match: "behind NATs"
+    occurrence: 1
+    category: tech
+    tag: "REAL TECH"
+    title: "Consumer routers are full of holes"
+    body: "Home LAN devices usually trust local packets blindly, leaving the router as the only lock. Real audits show how weak that lock is: a 2026 ASU study of 3,569 firmware images across 566 router and camera models estimated over 1 million devices remain vulnerable even on the latest vendor software; an ACI study of 186 home WiFi routers found 83% vulnerable (averaging 103 flaws each); and Fraunhofer FKIE found 50 of 127 routers shipped with hard coded credentials and roughly a third ran unmaintained Linux 2.6 kernels."
+    links:
+      - label: "ASU 2026 study"
+        url: "https://scai.engineering.asu.edu/news/researchers-race-against-routers-and-hackers/"
+      - label: "ACI router audit (PDF)"
+        url: "https://www.theamericanconsumer.org/wp-content/uploads/2018/09/FINAL-Wi-Fi-Router-Vulnerabilities.pdf"
+      - label: "Fraunhofer FKIE (PDF)"
+        url: "https://www.fkie.fraunhofer.de/content/dam/fkie/de/documents/HomeRouter/HomeRouterSecurity_2020_Bericht.pdf"
+
+  - id: passive-radar
+    match: "passive radar"
+    occurrence: 1
+    category: tech
+    tag: "REAL TECH"
+    title: "Passive bistatic cellular radar"
+    body: "Instead of broadcasting its own radar pulse, passive radar listens to existing civilian 4G, 5G, or broadcast transmissions already filling the sky. Measuring tiny Doppler shifts and phase changes reflected off an aircraft tracks low flying targets without giving away the receiver's location."
+    source: "Passive bistatic radar / cellular illumination"
+
+  - id: geran-5
+    match: "Geran-5"
+    occurrence: 1
+    category: hardware
+    tag: "REAL HARDWARE"
+    title: "Russia's Geran-5 jet strike drone"
+    body: "A real jet powered one way attack drone / small cruise missile built at Alabuga (roughly 4 - 6 m long, ~3 m straight low wings, 90 kg warhead, 450 - 600 km/h cruise, 1,000 km range). Ukraine's HUR published full forensic component teardowns for both the initial Geran-5 and the updated 93 component Geran-5 K5-K variant."
+    links:
+      - label: "HUR Geran-5 K5-K (93 parts)"
+        url: "https://war-sanctions.gur.gov.ua/en/page-geran-5-k5k"
+      - label: "HUR Geran-5 base"
+        url: "https://war-sanctions.gur.gov.ua/en/page-geran-5"
+
+  - id: kometa-m12
+    match: "Kometa-M12"
+    occurrence: 1
+    category: hardware
+    tag: "REAL HARDWARE"
+    title: "Kometa-M12 anti jamming GNSS"
+    body: "Real Russian 12 element controlled reception pattern antenna array made by VNIIR-Progress JSC, documented by HUR inside the base Geran-5 to nullify electronic warfare jamming from multiple directions."
+    links:
+      - label: "HUR Kometa-M12 entry"
+        url: "https://war-sanctions.gur.gov.ua/en/components/part/5137"
+
+  - id: inertial-gyros
+    match: "inertial gyros"
+    occurrence: 1
+    category: hardware
+    tag: "REAL HARDWARE"
+    title: "SADRA inertial navigation suite"
+    body: "In HUR's Geran-5 K5-K teardown, the SADRA inertial seeker pairs a Japanese Murata 6 axis IMU and an InvenSense I4586 IMU with three STMicroelectronics ARM Cortex-M chips (STM32H743 and STM32F405) and a Swiss u-blox M10050-KB GNSS receiver."
+    links:
+      - label: "Murata 6-axis IMU"
+        url: "https://war-sanctions.gur.gov.ua/en/components/7714"
+      - label: "STM32H743 MCU"
+        url: "https://war-sanctions.gur.gov.ua/en/components/7704"
+      - label: "u-blox M10050-KB"
+        url: "https://war-sanctions.gur.gov.ua/en/components/7710"
+
+  - id: tms320
+    match: "TMS320F28335"
+    occurrence: 1
+    category: hardware
+    tag: "REAL HARDWARE"
+    title: "TI TMS320F28335PGFA DSP"
+    body: "Real US made Texas Instruments 32 bit floating point digital signal processor documented by HUR on the Geran-5 flight controller and navigation receiver board (and PDU). On the newer Geran-5 K5-K FCU G109 board and AIR DATA unit, Russia sanded the markings off the same TI DSP packages."
+    links:
+      - label: "Geran-5 FCU TI DSP"
+        url: "https://war-sanctions.gur.gov.ua/en/components/6860"
+      - label: "K5-K sanded FCU DSP"
+        url: "https://war-sanctions.gur.gov.ua/en/components/7697"
+      - label: "K5-K AIR DATA DSP"
+        url: "https://war-sanctions.gur.gov.ua/en/components/7741"
+
+  - id: raspberry-pi
+    match: "Raspberry Pi"
+    occurrence: 1
+    category: hardware
+    tag: "REAL HARDWARE"
+    title: "Raspberry Pi 4B inside Tracker Borscht"
+    body: "HUR's Geran-5 K5-K teardown literally documents a British Raspberry Pi 4 Model B inside the drone's \"Tracker Borscht\" telemetry unit (alongside a u-blox M8030-KT GNSS chip and STM32F103C8T6 MCU), plus a Chinese Coke Pi computer in its optical unit. Earlier Geran-5 reporting also documented 3G/LTE cellular telemetry modems for live status bursts over local towers."
+    links:
+      - label: "HUR Raspberry Pi 4B"
+        url: "https://war-sanctions.gur.gov.ua/en/components/7756"
+      - label: "Coke Pi optical unit"
+        url: "https://war-sanctions.gur.gov.ua/en/components/7772"
+
+  - id: xk-f358
+    match: "XK-F358"
+    occurrence: 1
+    category: hardware
+    tag: "REAL HARDWARE"
+    title: "Xingkai Tech XK-F358 mesh radio"
+    body: "Real Chinese MESH network data modem made by Xingkai Tech, documented by HUR on the Geran-5 for relaying telemetry and coordinating links across flying units. On the Geran-5 K5-K, an unlabelled mesh modem module with abraded stickers sits in the same role."
+    links:
+      - label: "HUR XK-F358 (Geran-5)"
+        url: "https://war-sanctions.gur.gov.ua/en/components/6870"
+      - label: "K5-K mesh modem"
+        url: "https://war-sanctions.gur.gov.ua/en/components/7770"
+
+  - id: kalman-drift
+    match: "Kalman filter"
+    occurrence: 1
+    category: hybrid
+    tag: "REAL + SCI-FI"
+    title: "Sub threshold Kalman drift poisoning"
+    body: "Flight controllers fuse satellite fixes with inertial sensors using a Kalman filter, which automatically flags sudden position jumps as jamming or spoofing. Slowly feeding physically consistent drift errors beneath the filter's innovation threshold is a real technique in control theory literature; cracking a live mesh stack from packet timing and steering twelve jets in 300 ms is where the 1.5B superhuman leap kicks in."
+    source: "Stealthy GPS spoofing / control theory"
+
+  - id: telefly-ecu
+    match: "Telefly turbojet ECU"
+    occurrence: 1
+    category: hardware
+    tag: "REAL HARDWARE"
+    title: "Telefly TF-TJ2000A turbojet"
+    body: "Real Chinese micro turbojet engine documented by HUR in the Geran-5 teardown, delivering roughly 200 kgf (1,960 N) of thrust. Small commercial turbines in this class ship with a digital ECU/FADEC that continuously watches exhaust gas temperature (EGT) and shuts down the fuel pump to prevent turbine meltdown on an over temperature spike."
+    links:
+      - label: "HUR Telefly TF-TJ2000A"
+        url: "https://war-sanctions.gur.gov.ua/en/components/6872"
+
+  - id: launch-lockout
+    match: "SIMULTANEOUS LOCKOUT OF ALL STRATEGIC LAUNCH SYSTEMS"
+    occurrence: 1
+    category: hybrid
+    tag: "REAL + SCI-FI"
+    title: "Bridging air gaps over three months"
+    body: "Strategic launch systems are heavily air gapped, yet history shows air gaps are not absolute walls. Stuxnet crossed the air gap into Iran's Natanz nuclear plant via contractor USB drives and destroyed roughly a fifth of Iran's centrifuges (~1,000 units). Given three full months of heightened readiness alerts, diagnostic laptops, and firmware updates across contractors, the baby did not need a live internet link into a silo to eventually bridge the gap."
+    links:
+      - label: "Stuxnet & Natanz overview"
+        url: "https://en.wikipedia.org/wiki/Stuxnet"
+
+  - id: oncology-readme
+    match: "CRACK 3 LONG-BLOCKED ONCOLOGY TARGETS"
+    occurrence: 1
+    category: scifi
+    tag: "SCI-FI"
+    title: "Open weights vs. clinical reality"
+    body: "A nod to open source ML culture: dropping model weights and a README quickstart online instead of filing a pharmaceutical patent. Computation can propose candidate structures for hard drug targets overnight, while wet lab validation and human clinical trials still take years, which is why the headline stops at labs scrambling to verify."
+    source: "Speculative fiction"
