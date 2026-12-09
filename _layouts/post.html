@@ -2,126 +2,117 @@
 layout: default
 ---
 
-<div class="page-content wc-container">
+{% assign words = content | number_of_words %}
+{% assign mins = words | plus: 239 | divided_by: 240 %}
+{% assign post_topics = page.categories | concat: page.tags | uniq %}
 
-    <div class="post">
+<div class="page-content wc-container">
+    <article class="post">
         <h1>{{ page.title }}</h1>
+        {% if page.subtitle %}
+        <p class="post-subtitle">{{ page.subtitle }}</p>
+        {% endif %}
 
         <p class="post-meta">
-            {% if (page.categories.size > 0 %}
-      <span class="categories">
-      {{ page.categories | array_to_sentence_string }}
-      </span> |
+            {% if page.categories.size > 0 %}
+            <span class="categories">{% include post-tags.html items=page.categories %}</span> |
             {% endif %}
-	    <span class="post-date">
-    	{{ page.date | date: "%b %-d, %Y" }} 
-	    </span>
+            <span class="post-date">{{ page.date | date: "%b %-d, %Y" }}</span>{% unless page.subtitle contains 'min read' %} | <span class="read-time">{{ mins }} min read</span>{% endunless %}
         </p>
 
-        <div class="post">
+        {% if page.series %}
+          {% assign series_posts = site.posts | where: "series", page.series | reverse %}
+          {% if series_posts.size > 1 %}
+          <nav class="series-box" aria-label="Series navigation">
+            <div class="series-label">Series: {{ page.series }}</div>
+            <ol class="series-list">
+              {% for sp in series_posts %}
+              <li>
+                {% if sp.url == page.url %}
+                  <strong>{{ sp.title }}</strong> (reading now)
+                {% else %}
+                  <a href="{{ site.baseurl }}{{ sp.url }}">{{ sp.title }}</a>
+                {% endif %}
+              </li>
+              {% endfor %}
+            </ol>
+          </nav>
+          {% endif %}
+        {% endif %}
+
+        <div class="post-body">
             {{ content }}
         </div>
+        <script src="{{ site.baseurl }}/assets/js/read-progress.js" defer></script>
 
-        <div class='shareaholic-canvas' data-app='share_buttons' data-app-id='21313920'></div>
-
-        <!-- Begin MailChimp Signup Form -->
-        <div id="mc_embed_signup">
-            <form action="//eek.us12.list-manage.com/subscribe/post?u=dda8f88e685e5822dbdbc74e2&amp;id=0ca2a45f9e"
-                  method="post"
-                  id="mc-embedded-subscribe-form"
-                  name="mc-embedded-subscribe-form" class="validate" target="_blank" novalidate>
-
-                <div id="mc_embed_signup_scroll">
-                    <h2>Are you into bleeding-edge tech?</h2>
-
-                    <div class="mc-field-group">
-                        <input placeholder="Add your email and stay updated"
-                               type="email"
-                               value=""
-                               name="EMAIL"
-                               class="required email"
-                               id="mce-EMAIL" /><input type="submit"
-                                                       value="Subscribe"
-                                                       name="subscribe"
-                                                       id="mc-embedded-subscribe"
-                                                       class="button" />
-
-                        <div class="extra">No spam, I promise!</div>
-
-                    </div>
-
-                    <div id="mce-responses" class="clear">
-                        <div class="response" id="mce-error-response" style="display:none"></div>
-                        <div class="response" id="mce-success-response" style="display:none"></div>
-                    </div>    <!-- real people should not fill this in and expect good things - do not remove this or risk form bot signups-->
-                    <div style="position: absolute; left: -5000px;" aria-hidden="true"><input type="text" name="b_dda8f88e685e5822dbdbc74e2_0ca2a45f9e" tabindex="-1" value=""></div>
-                </div>
-
-            </form>
+        <div class="post-actions">
+            {% if post_topics.size > 0 %}
+            <div class="post-tags-bar" aria-label="Topics">
+                {% for topic in post_topics %}
+                  {% if topic == 'sci-fi' %}
+                    <a class="topic-pill topic-pill-accent" href="{{ site.baseurl }}/sci-fi/">#{{ topic }}</a>
+                  {% else %}
+                    <a class="topic-pill" href="{{ site.baseurl }}/topics/#topic-{{ topic | slugify }}">#{{ topic }}</a>
+                  {% endif %}
+                {% endfor %}
+            </div>
+            {% endif %}
+            <button type="button" class="copy-btn" data-copy-text="{{ page.url | prepend: site.baseurl | prepend: site.url }}" aria-label="Copy link to this post">Copy link</button>
         </div>
-        <script type='text/javascript' src='//s3.amazonaws.com/downloads.mailchimp.com/js/mc-validate.js'></script>
-        <script type='text/javascript'>(function($) {window.fnames = []; window.ftypes = [];fnames[0]='EMAIL';ftypes[0]='email';fnames[1]='FNAME';ftypes[1]='text';fnames[2]='LNAME';ftypes[2]='text';}(jQuery));
-        var $mcj = jQuery.noConflict(true);</script>
-        <!--End mc_embed_signup-->
 
+        {% if page.categories contains 'sci-fi' %}
+          {% include newsletter.html heading="Want to know when the next part drops?" subtext="Get new sci-fi chapters and occasional technical notes straight to your inbox." %}
+        {% else %}
+          {% include newsletter.html %}
+        {% endif %}
+
+        {% if site.isDevelopment == false %}
         <div id="disqus_thread"></div>
-
         <script>
-            /**
-             *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
-             *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables
-             */
-            /*
-             var disqus_config = function () {
-             this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
-             this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
-             };
-             */
-            (function() {  // DON'T EDIT BELOW THIS LINE
+            var disqus_config = function () {
+                this.page.url = "{{ page.url | prepend: site.baseurl | prepend: site.url }}";
+                this.page.identifier = "{{ page.id | default: page.url }}";
+            };
+            (function() {
                 var d = document, s = d.createElement('script');
-
-                s.src = '//eekro.disqus.com/embed.js';
-
+                s.src = 'https://eekro.disqus.com/embed.js';
                 s.setAttribute('data-timestamp', +new Date());
                 (d.head || d.body).appendChild(s);
             })();
         </script>
         <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript" rel="nofollow">comments powered by Disqus.</a></noscript>
-    </div>
+        {% endif %}
+    </article>
 
-
-    {% if site.related_posts %}
-    <div class="related">
-        <h4>Related Posts</h4>
+    {% if site.related_posts.size > 0 %}
+    <section class="related" aria-labelledby="related-posts-heading">
+        <h2 id="related-posts-heading" class="related-title">Related Posts</h2>
         <ul class="posts">
             {% for post in site.related_posts limit:3 %}
             <li>
-                <span>{{ post.date | date_to_string }} &raquo;</span>
-                <a href="{{ post.url | prepend: site.baseurl | prepend: site.url }}">{{ post.title }}</a>
+                <span class="related-date">{{ post.date | date: "%b %d, %Y" }}</span>
+                <a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a>
             </li>
-            {% else %}
-            <li><span>Nothing to see here. Yet.</span></li>
             {% endfor %}
         </ul>
-    </div>
+    </section>
     {% endif %}
 
-    <div class="post-footer">
+    <nav class="post-footer" aria-label="Post navigation">
         <div class="column-1">
             {% if page.previous %}
-            <a href="{{page.previous.url | prepend: site.baseurl | prepend: site.url }}"><< Older</a>
+            <a href="{{ site.baseurl }}{{ page.previous.url }}">&laquo; Older</a>
             {% else %}
-            <span><< Older</span>
+            <span>&laquo; Older</span>
             {% endif %}
         </div>
-        <div class="column-2"><a href="{{ '/' | prepend: site.baseurl | prepend: site.url }} ">Home</a></div>
+        <div class="column-2"><a href="{{ site.baseurl }}/">Home</a></div>
         <div class="column-3">
             {% if page.next %}
-            <a href="{{ page.next.url | prepend: site.baseurl | prepend: site.url }}">Newer >></a>
+            <a href="{{ site.baseurl }}{{ page.next.url }}">Newer &raquo;</a>
             {% else %}
-            <span>Newer >></span>
+            <span>Newer &raquo;</span>
             {% endif %}
         </div>
-    </div>
+    </nav>
 </div>
- 

@@ -1,0 +1,522 @@
+/* Full-screen interactive Eek robot cookie consent dialog.
+ * Kept as plain CSS (outside Ruby Sass 3.7.4) so modern top-layer CSS
+ * (@starting-style, transition-behavior: allow-discrete, overlay, clamp) works natively.
+ */
+
+/* Unmount cross-origin OOPIF iframe surfaces (Disqus, Turnstile) while the full-screen modal
+ * is open so Chromium/Electron never composites an iframe GPU layer above the top-layer dialog. */
+body:has(dialog.ck-dialog[open]) #disqus_thread iframe,
+body:has(dialog.ck-dialog[open]) .cf-turnstile iframe {
+  display: none !important;
+}
+
+dialog.ck-dialog,
+dialog.ck-dialog * {
+  box-sizing: border-box;
+}
+
+dialog.ck-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--ink, #1e212a);
+  background-color: var(--bg, #faf8f5);
+  background-image:
+    radial-gradient(540px 420px at 50% 34%, color-mix(in srgb, var(--accent, #b83224) 7%, transparent), transparent 72%);
+  overflow-x: hidden;
+  overflow-y: auto;
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.ck-dialog {
+    transform: scale(0.975);
+  }
+}
+
+/* Scope display strictly to [open] so closed state stays hidden.
+ * minmax(0, 1fr) constrains the grid column to viewport width so narrow mobile screens never overflow. */
+dialog.ck-dialog[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: clamp(0.85rem, 3.5vw, 2.5rem);
+}
+
+/* Modern top-layer entry + Firefox/Safari data-closing exit fallback */
+dialog.ck-dialog[open]:where(:not([data-closing])) {
+  opacity: 1;
+}
+
+@starting-style {
+  dialog.ck-dialog[open]:where(:not([data-closing])) {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.ck-dialog[open]:where(:not([data-closing])) {
+    transform: scale(1);
+  }
+
+  @starting-style {
+    dialog.ck-dialog[open]:where(:not([data-closing])) {
+      transform: scale(0.975);
+    }
+  }
+}
+
+/* MANDATORY: Prevent scroll gestures inside modal and over backdrop from scrolling the underlying page */
+dialog.ck-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.ck-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: transparent;
+  transition-property: background-color, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.ck-dialog[open]:where(:not([data-closing]))::backdrop {
+  background-color: rgba(17, 19, 26, 0.28);
+}
+
+@starting-style {
+  dialog.ck-dialog[open]:where(:not([data-closing]))::backdrop {
+    background-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.ck-dialog,
+  dialog.ck-dialog::backdrop {
+    transition-duration: 0.1s;
+  }
+}
+
+/* Top bar mirroring eek.ro's 6px architectural accent bar */
+.ck-top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: var(--header-bar, #272935);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Celebratory cookie-crumb physics canvas */
+.ck-crumbs {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Centered editorial stage */
+.ck-stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: min(34rem, 100%);
+  min-width: 0;
+  padding: clamp(1.35rem, 3.5vw, 2.75rem) clamp(1rem, 4vw, 2.5rem);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Quiet architectural viewfinder corner ticks echoing our OG cards */
+.ck-corners {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ck-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--rule, #c8c3bb);
+  opacity: 0.65;
+}
+
+.ck-tl { top: 0; left: 0; border-top: 1px solid; border-left: 1px solid; }
+.ck-tr { top: 0; right: 0; border-top: 1px solid; border-right: 1px solid; }
+.ck-bl { bottom: 0; left: 0; border-bottom: 1px solid; border-left: 1px solid; }
+.ck-br { bottom: 0; right: 0; border-bottom: 1px solid; border-right: 1px solid; }
+
+.ck-eyebrow {
+  margin: 0 0 0.75rem;
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent, #b83224);
+}
+
+/* Interactive Mascot Family SVG */
+.ck-mascot-wrap {
+  margin: 0 auto 0.65rem;
+  width: min(390px, 100%);
+  max-width: 100%;
+  color: var(--heading, #272935);
+}
+
+.ck-mascot {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+  user-select: none;
+}
+
+.ck-head,
+.ck-robot,
+.ck-kid-inner,
+.ck-kid-head,
+.ck-cookie-group,
+.ck-glow,
+.ck-shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+.ck-cookie-group {
+  cursor: pointer;
+}
+
+.ck-glow {
+  opacity: 0.55;
+}
+
+/* Mood-driven SVG states */
+.ck-blush,
+.ck-sparkles,
+.ck-sparkle-eye,
+.ck-eye-happy,
+.ck-sad-brow,
+.ck-tear,
+.ck-mouth-happy,
+.ck-mouth-sad {
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.25s ease;
+}
+
+.ck-bite-cutout {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+  transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Steam wisps (brief gentle arrival puff + intensifies on hover, never exceeds 5s WCAG loop) */
+.ck-steam {
+  opacity: 0.34;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.ck-dialog[open] .ck-steam-1 { animation: ckSteam 2.2s ease-in-out 2; }
+  dialog.ck-dialog[open] .ck-steam-2 { animation: ckSteam 2.2s ease-in-out 0.35s 2; }
+  dialog.ck-dialog[open] .ck-steam-3 { animation: ckSteam 2.2s ease-in-out 0.7s 2; }
+
+  dialog.ck-dialog[open] .ck-cookie-group {
+    animation: ckCookieArrive 0.65s cubic-bezier(0.22, 1, 0.36, 1) 1;
+  }
+}
+
+@keyframes ckSteam {
+  0%, 100% { transform: translateY(6px); opacity: 0.22; }
+  50% { transform: translateY(-16px); opacity: 0.58; }
+}
+
+@keyframes ckCookieArrive {
+  0% { transform: translateY(24px) scale(0.94); }
+  65% { transform: translateY(-10px) scale(1.03); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes ckHappyHop {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-32px) scale(1.03); }
+  70% { transform: translateY(6px) scale(0.98); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+/* Happy hover state (hovering/focusing the big Accept button) */
+.ck-stage[data-mood="happy"] .ck-glow {
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+.ck-stage[data-mood="happy"] .ck-mouth-idle { opacity: 0; }
+.ck-stage[data-mood="happy"] .ck-mouth-happy { opacity: 1; }
+.ck-stage[data-mood="happy"] .ck-blush { opacity: 0.62; }
+.ck-stage[data-mood="happy"] .ck-sparkles { opacity: 1; }
+.ck-stage[data-mood="happy"] .ck-sparkle-eye { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ck-stage[data-mood="happy"] .ck-head {
+    transform: translateY(-8px) rotate(-1.8deg);
+  }
+  .ck-stage[data-mood="happy"] .ck-cookie-group {
+    transform: translateY(-14px) scale(1.05);
+  }
+  .ck-stage[data-mood="happy"] .ck-kid-5yo .ck-kid-inner {
+    transform: translateY(-20px) rotate(4deg);
+  }
+  .ck-stage[data-mood="happy"] .ck-kid-3yo .ck-kid-inner {
+    transform: translateY(-24px) rotate(-6deg);
+  }
+  .ck-stage[data-mood="happy"] .ck-kid-baby .ck-kid-inner {
+    transform: translateY(-14px) rotate(3deg);
+  }
+}
+
+/* Sad-cute hover state (hovering/focusing "I don't need your cookie") */
+.ck-stage[data-mood="sad"] .ck-glow { opacity: 0.2; }
+.ck-stage[data-mood="sad"] .ck-mouth-idle { opacity: 0; }
+.ck-stage[data-mood="sad"] .ck-mouth-sad { opacity: 1; }
+.ck-stage[data-mood="sad"] .ck-sad-brow { opacity: 0.9; }
+.ck-stage[data-mood="sad"] .ck-tear { opacity: 0.92; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ck-stage[data-mood="sad"] .ck-head {
+    transform: translateY(10px) rotate(3.2deg);
+  }
+  .ck-stage[data-mood="sad"] .ck-cookie-group {
+    transform: translateY(14px) scale(0.95);
+  }
+  .ck-stage[data-mood="sad"] .ck-kid-5yo .ck-kid-head {
+    transform: translateY(14px) rotate(-5deg);
+  }
+  .ck-stage[data-mood="sad"] .ck-kid-3yo .ck-kid-head {
+    transform: translateY(14px) rotate(6deg);
+  }
+  .ck-stage[data-mood="sad"] .ck-kid-baby .ck-kid-head {
+    transform: translateY(12px) rotate(-4deg);
+  }
+}
+
+/* Crunch / Nom celebration state (right after clicking Accept) */
+.ck-stage[data-mood="nom"] .ck-eye { opacity: 0; }
+.ck-stage[data-mood="nom"] .ck-eye-happy { opacity: 1; }
+.ck-stage[data-mood="nom"] .ck-mouth-idle { opacity: 0; }
+.ck-stage[data-mood="nom"] .ck-mouth-happy { opacity: 1; }
+.ck-stage[data-mood="nom"] .ck-blush { opacity: 0.78; }
+.ck-stage[data-mood="nom"] .ck-sparkles { opacity: 1; }
+.ck-stage[data-mood="nom"] .ck-bite-cutout { transform: scale(1); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ck-stage[data-mood="nom"] .ck-robot {
+    animation: ckHappyHop 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .ck-stage[data-mood="nom"] .ck-kid-5yo .ck-kid-inner {
+    animation: ckHappyHop 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.04s forwards;
+  }
+  .ck-stage[data-mood="nom"] .ck-kid-3yo .ck-kid-inner {
+    animation: ckHappyHop 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+  }
+  .ck-stage[data-mood="nom"] .ck-kid-baby .ck-kid-inner {
+    animation: ckHappyHop 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.06s forwards;
+  }
+}
+
+/* Typography */
+.ck-title {
+  margin: 0 0 0.7rem;
+  font-family: "Newsreader", Georgia, "Times New Roman", serif;
+  font-optical-sizing: auto;
+  font-variation-settings: "opsz" 72;
+  font-size: clamp(1.95rem, 1.45rem + 2vw, 2.7rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--heading, #272935);
+  text-wrap: balance;
+}
+
+.ck-desc {
+  margin: 0 0 1.05rem;
+  max-width: 28rem;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: clamp(1.02rem, 0.96rem + 0.28vw, 1.15rem);
+  line-height: 1.5;
+  color: var(--ink-secondary, #4e5361);
+  text-wrap: pretty;
+}
+
+.ck-status {
+  margin: 0 0 1.6rem;
+  width: min(100%, 28.5rem);
+  max-width: 100%;
+  min-width: 0;
+  min-height: 3.35rem;
+  padding: 0.45rem 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  background: var(--surface, #f2eee8);
+  border: 1px solid var(--border, #e4dfd7);
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: clamp(0.72rem, 0.68rem + 0.25vw, 0.78rem);
+  line-height: 1.4;
+  color: var(--ink-muted, #575b66);
+  text-wrap: balance;
+}
+
+/* Actions: BIG joyful Accept CTA + small honest decline underneath */
+.ck-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.ck-btn-accept {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  width: min(100%, 23.5rem);
+  max-width: 100%;
+  min-height: 3.75rem;
+  padding: 0.9rem clamp(1.1rem, 4vw, 2rem);
+  border: 0;
+  border-radius: 8px;
+  background: #b83224;
+  color: #faf8f5;
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: clamp(0.98rem, 0.9rem + 0.3vw, 1.08rem);
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  cursor: pointer;
+  box-shadow:
+    0 5px 0 #842016,
+    0 12px 28px rgba(184, 50, 36, 0.26);
+  transition:
+    background-color 0.16s ease,
+    transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.14s ease;
+}
+
+.ck-btn-accept:hover {
+  background: #c9392a;
+  box-shadow:
+    0 6px 0 #842016,
+    0 16px 34px rgba(184, 50, 36, 0.34);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ck-btn-accept:hover {
+    transform: translateY(-2px);
+  }
+  .ck-btn-accept:active {
+    transform: translateY(3px);
+  }
+  .ck-btn-accept:hover .ck-btn-icon {
+    transform: rotate(-14deg) scale(1.12);
+  }
+}
+
+.ck-btn-accept:active {
+  box-shadow:
+    0 2px 0 #842016,
+    0 4px 12px rgba(184, 50, 36, 0.22);
+}
+
+.ck-btn-accept:focus-visible {
+  outline: 3px solid var(--accent, #b83224);
+  outline-offset: 4px;
+}
+
+.ck-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Smaller, clearly accessible secondary decline button */
+.ck-btn-decline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.45rem 0.9rem;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink-muted, #575b66);
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.01em;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  transition: color 0.16s ease, text-decoration-color 0.16s ease;
+}
+
+.ck-btn-decline:hover,
+.ck-btn-decline:focus-visible {
+  color: var(--heading, #272935);
+  text-decoration-color: currentColor;
+}
+
+.ck-btn-decline:focus-visible {
+  outline: 2px solid var(--accent, #b83224);
+  outline-offset: 2px;
+}
+
+/* Footer cookie-settings button (matches footer ul.menu links seamlessly) */
+footer.main-footer ul.menu button.footer-cookie-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  padding: 0 0 2px 0;
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: #b5b8c2;
+  cursor: pointer;
+  transition: color 0.15s ease, border-bottom-color 0.15s ease;
+}
+
+footer.main-footer ul.menu button.footer-cookie-btn:hover,
+footer.main-footer ul.menu button.footer-cookie-btn:focus-visible {
+  color: #f9f7f3;
+  border-bottom-color: #f9f7f3;
+  outline: none;
+}
+
+footer.main-footer ul.menu button.footer-cookie-btn:focus-visible {
+  outline: 2px solid #f27c6e;
+  outline-offset: 3px;
+  border-radius: 2px;
+}

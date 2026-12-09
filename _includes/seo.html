@@ -1,0 +1,152 @@
+{% assign seo_title = page.title | default: site.harmony.name %}
+{% if page.title %}
+  {% assign doc_title = page.title | append: " | " | append: site.title %}
+{% elsif site.harmony.description %}
+  {% assign doc_title = site.harmony.name | append: " | " | append: site.harmony.description %}
+{% else %}
+  {% assign doc_title = site.harmony.name %}
+{% endif %}
+{% assign seo_desc = page.description | default: page.subtitle | default: page.excerpt | default: site.harmony.meta_description | strip_html | strip_newlines | normalize_whitespace | truncate: 160 %}
+{% assign canonical_url = page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url %}
+{% assign seo_image_path = page.ogimage | default: '/assets/img/og-default.png' %}
+{% assign seo_image = seo_image_path | prepend: site.baseurl | prepend: site.url %}
+{% assign seo_img_w = page.imgwidth | default: 1200 %}
+{% assign seo_img_h = page.imgheight | default: 630 %}
+
+<title>{{ doc_title | escape }}</title>
+<meta name="description" content="{{ seo_desc | escape }}">
+<meta name="author" content="{{ site.harmony.author.name | escape }}">
+<meta name="robots" content="{% if page.noindex %}noindex, follow{% else %}index, follow{% endif %}">
+<meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171921" media="(prefers-color-scheme: dark)">
+{% if page.categories.size > 0 or page.tags.size > 0 %}
+{% assign all_keywords = page.categories | concat: page.tags | uniq %}
+<meta name="keywords" content="{{ all_keywords | join: ', ' | escape }}">
+{% endif %}
+
+<!-- Favicons & Manifest -->
+<link rel="icon" href="{{ site.baseurl }}/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{{ site.baseurl }}/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="{{ site.baseurl }}/apple-touch-icon.png">
+<link rel="manifest" href="{{ site.baseurl }}/site.webmanifest">
+
+<link rel="canonical" href="{{ canonical_url }}">
+<link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | prepend: site.baseurl | prepend: site.url }}">
+
+<!-- Open Graph -->
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta property="og:title" content="{{ seo_title | escape }}">
+<meta property="og:description" content="{{ seo_desc | escape }}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:image" content="{{ seo_image }}">
+<meta property="og:image:width" content="{{ seo_img_w }}">
+<meta property="og:image:height" content="{{ seo_img_h }}">
+<meta property="og:image:alt" content="{{ seo_title | escape }}">
+{% if page.layout == 'post' %}
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+{% if page.last_modified_at %}<meta property="article:modified_time" content="{{ page.last_modified_at | date_to_xmlschema }}">{% endif %}
+<meta property="article:author" content="{{ site.url }}/about/">
+{% if page.categories.first %}<meta property="article:section" content="{{ page.categories.first | escape }}">{% endif %}
+{% for kw in all_keywords %}<meta property="article:tag" content="{{ kw | escape }}">
+{% endfor %}
+{% else %}
+<meta property="og:type" content="website">
+{% endif %}
+
+<!-- Twitter / X Cards -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ seo_title | escape }}">
+<meta name="twitter:description" content="{{ seo_desc | escape }}">
+<meta name="twitter:image" content="{{ seo_image }}">
+{% if site.harmony.social.twitter %}
+<meta name="twitter:site" content="@{{ site.harmony.social.twitter }}">
+<meta name="twitter:creator" content="@{{ site.harmony.social.twitter }}">
+{% endif %}
+
+<!-- JSON-LD Structured Data -->
+{% if page.layout == 'post' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ seo_title | jsonify }},
+  "description": {{ seo_desc | jsonify }},
+  "image": {{ seo_image | jsonify }},
+  "url": {{ canonical_url | jsonify }},
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": {{ canonical_url | jsonify }}
+  },
+  "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+  "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
+  "wordCount": {{ page.content | number_of_words }},
+  {% if page.categories.first %}"articleSection": {{ page.categories.first | jsonify }},{% endif %}
+  {% if all_keywords.size > 0 %}"keywords": {{ all_keywords | join: ", " | jsonify }},{% endif %}
+  "author": {
+    "@type": "Person",
+    "name": {{ site.harmony.author.name | jsonify }},
+    "alternateName": "Eek",
+    "url": "{{ site.url }}/about/",
+    "sameAs": [
+      "https://www.linkedin.com/in/{{ site.harmony.social.linkedin }}",
+      "https://github.com/{{ site.harmony.social.github }}",
+      "https://huggingface.co/{{ site.harmony.social.github }}",
+      "https://twitter.com/{{ site.harmony.social.twitter }}"
+    ]
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": {{ site.harmony.author.name | jsonify }},
+    "url": {{ site.url | jsonify }}
+  },
+  "copyrightYear": {{ page.date | date: "%Y" }},
+  "copyrightHolder": {
+    "@type": "Person",
+    "name": {{ site.harmony.author.name | jsonify }},
+    "alternateName": "Eek",
+    "url": "{{ site.url }}/about/"
+  }
+}
+</script>
+{% else %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "{{ site.url }}/#website",
+      "url": "{{ site.url }}/",
+      "name": {{ site.title | jsonify }},
+      "description": {{ site.harmony.meta_description | jsonify }},
+      "inLanguage": "en-US",
+      "copyrightHolder": {
+        "@id": "{{ site.url }}/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "{{ site.url }}/#person",
+      "name": {{ site.harmony.author.name | jsonify }},
+      "alternateName": "Eek",
+      "jobTitle": "Co-Founder & CTO",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "It Just Works (StarZero)",
+        "url": "https://starzero.ai"
+      },
+      "url": "{{ site.url }}/about/",
+      "sameAs": [
+        "https://www.linkedin.com/in/{{ site.harmony.social.linkedin }}",
+        "https://github.com/{{ site.harmony.social.github }}",
+        "https://huggingface.co/{{ site.harmony.social.github }}",
+        "https://twitter.com/{{ site.harmony.social.twitter }}",
+        "https://destraja.ro"
+      ]
+    }
+  ]
+}
+</script>
+{% endif %}

@@ -1,0 +1,137 @@
+{% assign nl_heading = include.heading | default: "Are you into bleeding-edge tech?" %}
+{% assign nl_sub = include.subtext | default: "Training runs, ideas, wild experiments and occasional sci-fi, sent only when something new goes live." %}
+<section id="mc_embed_signup" class="newsletter-card" data-baby-card aria-labelledby="newsletter-heading">
+  <canvas class="baby-canvas" aria-hidden="true"></canvas>
+  <div class="baby-pulse-sheen" aria-hidden="true"></div>
+
+  <div class="newsletter-inner">
+    <p class="baby-terminal" aria-hidden="true" hidden></p>
+
+    <h2 id="newsletter-heading" class="newsletter-title">{{ nl_heading }}</h2>
+    <p class="newsletter-sub">{{ nl_sub }}</p>
+
+    <form class="newsletter-form" data-newsletter-form novalidate>
+      <div class="newsletter-row">
+        <label class="sr-only" for="newsletter-email">Email address</label>
+        <input
+          id="newsletter-email"
+          class="newsletter-input"
+          type="email"
+          name="email"
+          inputmode="email"
+          autocomplete="email"
+          placeholder="you@example.com"
+          required
+        >
+        <button type="submit" class="newsletter-submit">Subscribe</button>
+      </div>
+
+      <div class="newsletter-turnstile">
+        <div
+          class="cf-turnstile"
+          data-sitekey="{{ site.harmony.turnstile_sitekey }}"
+          data-action="turnstile-spin-v2"
+          data-theme="dark"
+          data-size="flexible"
+        ></div>
+      </div>
+
+      <p class="newsletter-status" role="status" aria-live="polite" hidden></p>
+      <p class="newsletter-note">No spam, I promise! Double opt-in &middot; Unsubscribe in one click.</p>
+    </form>
+  </div>
+
+  <button
+    type="button"
+    class="baby-led"
+    data-baby-led
+    aria-label="Inspect NAS daemon status"
+    aria-expanded="false"
+    title="1.5b.daemon · idle 12%"
+  >
+    <span class="baby-led-dot" aria-hidden="true"></span>
+    <span class="baby-led-label" aria-hidden="true">nas</span>
+  </button>
+</section>
+
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script src="{{ site.baseurl }}/assets/js/baby-egg.js" defer></script>
+<script>
+(function () {
+  var form = document.querySelector('[data-newsletter-form]');
+  if (!form || form.dataset.bound) return;
+  form.dataset.bound = '1';
+
+  var emailInput = form.querySelector('input[name="email"]');
+  var submitBtn = form.querySelector('.newsletter-submit');
+  var statusEl = form.querySelector('.newsletter-status');
+  var apiBase = (location.hostname === '127.0.0.1' || location.hostname === 'localhost')
+    ? 'http://127.0.0.1:8788'
+    : '';
+
+  function showStatus(msg, kind) {
+    statusEl.textContent = msg;
+    statusEl.className = 'newsletter-status' + (kind ? ' is-' + kind : '');
+    statusEl.hidden = false;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = (emailInput.value || '').trim();
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showStatus('Please enter a valid email address.', 'error');
+      emailInput.focus();
+      return;
+    }
+
+    var tokenField = form.querySelector('input[name="cf-turnstile-response"]');
+    var token = tokenField ? tokenField.value : '';
+    if (!token) {
+      showStatus('Please complete the verification check below.', 'error');
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+    showStatus('Sending confirmation link...', 'pending');
+
+    fetch(apiBase + '/api/subscribe', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ email: email, token: token }),
+    })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (d) {
+          return { ok: r.ok, status: r.status, data: d };
+        });
+      })
+      .then(function (res) {
+        if (res.ok && res.data && res.data.ok) {
+          emailInput.value = '';
+          if (res.data.queued) {
+            showStatus('You are in the queue — your confirmation link will arrive shortly. Check your inbox (and spam folder).', 'success');
+          } else {
+            showStatus('Almost done! Check your inbox and click the confirmation link to finish subscribing.', 'success');
+          }
+          submitBtn.textContent = 'Check inbox';
+          return;
+        }
+        var err = (res.data && res.data.error) || '';
+        if (err === 'rate_limited') showStatus('Too many attempts. Please wait a minute and try again.', 'error');
+        else if (err === 'captcha') showStatus('Verification expired or failed. Please try again.', 'error');
+        else if (err === 'email') showStatus('That email address does not look valid.', 'error');
+        else showStatus('Something went wrong sending the confirmation email. Please try again in a moment.', 'error');
+
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Subscribe';
+        if (window.turnstile) { try { window.turnstile.reset(); } catch (_) {} }
+      })
+      .catch(function () {
+        showStatus('Network error. Please try again in a moment.', 'error');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Subscribe';
+        if (window.turnstile) { try { window.turnstile.reset(); } catch (_) {} }
+      });
+  });
+})();
+</script>

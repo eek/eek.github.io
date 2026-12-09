@@ -1,27 +1,30 @@
-
 <p>
-    <video id="ambition-mp4" loop>
+    <video id="ambition-mp4" loop muted playsinline controls>
         <source src="/assets/bpg/preview-ambition-no-audio.mp4" type="video/mp4">
     </video>
-    <br />mp4, 25fps, 927kb
+    <br>mp4, 25fps, 927kb
 </p>
 
-<script async type="text/javascript" src="/assets/js/bpgdec8a.js"></script>
+<script async src="/assets/js/bpgdec8a.js"></script>
 <p>
     <img id="ambition-bpg" style="width: 100%" alt="Ambition BPG" src="/assets/bpg/ambition.bpg">
-    <br />bpg, 25fps, 518kb
+    <br>bpg, 25fps, 518kb
 </p>
-<style> #ambition-bpg, #ambition-mp4 {width: 100%}</style>
-<script type="text/javascript">
+<style>#ambition-bpg, #ambition-mp4 { width: 100%; }</style>
+<script>
     var finishedBPG = setInterval(function(){
-        console.log('Size', document.getElementById('ambition-bpg').offsetHeight);
-        var size = document.getElementById('ambition-bpg').offsetHeight;
-
-        if(size > 100) {
-            console.log('Loading Done');
-            document.getElementById('ambition-mp4').play();
+        var el = document.getElementById('ambition-bpg');
+        if (!el) {
+            clearInterval(finishedBPG);
+            return;
+        }
+        if (el.offsetHeight > 100) {
+            var video = document.getElementById('ambition-mp4');
+            if (video && video.play) {
+                var p = video.play();
+                if (p && p.catch) { p.catch(function(){}); }
+            }
             clearInterval(finishedBPG);
         }
-
     }, 50);
 </script>

@@ -1,21 +1,29 @@
-// General colors
+// General palette (warm archival paper + navy-tinted ink)
+$color-white: #ffffff;
+$color-black: #000000;
 
-$color-white: #FFF;
-$color-black: #000;
+$paper-bg: #faf8f5;
+$paper-surface: #f2eee8;
+$paper-border: #e4dfd7;
 
-$color-1: $color-white;
-$color-2: #515151;
+$ink-primary: #1e212a;
+$ink-secondary: #4e5361;
+$ink-muted: #575b66;
+
+$color-1: $paper-bg;
+$color-2: $ink-primary;
 
 // Color schemes for themes based on https://github.com/chriskempson/base16
 $base-00: #2b2b2b;
 $base-01: #272935;
 $base-02: #3a4055;
 $base-03: #5a647e;
-$base-04: #d4cfc9;
-$base-05: #e6e1dc;
+$base-04: #c8c3bb;
+$base-05: #e4dfd7;
 $base-06: #f4f1ed;
-$base-07: #f9f7f3; // Not for theme selection
-$base-08: #da4939;
+$base-07: #f9f7f3;
+$base-08: #b83224; // WCAG AA (5.6:1 on $paper-bg) vermilion accent
+$base-08-light: #ff9e92; // WCAG AA (7.9:1 on $base-01) dark-surface accent
 $base-09: #cc7833;
 $base-0A: #ffc66d;
 $base-0B: #a5c261;
@@ -24,7 +32,7 @@ $base-0D: #6d9cbe;
 $base-0E: #b6b3eb;
 $base-0F: #bc9458;
 
-
-
-// Fonts 
-$primary-font: 'Roboto Mono', "Helvetica Neue", Helvetica, Arial, sans-serif;
+// Fonts
+$reading-font: 'Newsreader', Georgia, 'Times New Roman', serif;
+$mono-font: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+$primary-font: $reading-font;

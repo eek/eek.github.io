@@ -1,0 +1,368 @@
+/* Eek's Lab header robot family:
+ * - Dad Eek centered above Eek's Lab (tracks cursor + glances at kids on click)
+ * - Older 5yo (royal-blue & orange glasses) running circular laps beside "Eek's Lab"
+ * - Little 1.5yo baby continuously bonking the 'b' of "Eek's Lab" with a toy mallet
+ * - Middle 3yo sitting on top of "Home", dangling legs and looking left
+ * Plain CSS outside Ruby Sass 3.7.4 for clean GPU-composited motion & zero CLS.
+ */
+
+.logo-dad-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto 0.35rem auto;
+}
+
+.logo-dad-wrap .logo {
+  width: 44px;
+  margin: 0;
+  display: inline-block;
+}
+
+.logo-dad-wrap .logo svg {
+  overflow: visible;
+}
+
+.logo-dad-wrap .dad-brow {
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+
+.logo-dad-wrap .dad-brow.is-visible {
+  opacity: 0.92;
+}
+
+/* Title row with running 5yo on the left and bonking baby on the right */
+.title-playground {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  position: relative;
+}
+
+.playground-slot {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  position: relative;
+  flex: 0 0 auto;
+  height: 32px;
+}
+
+.playground-left {
+  width: 44px;
+}
+
+.playground-right {
+  display: flex;
+  align-items: baseline;
+  width: 34px;
+  margin-left: -0.75rem;
+  padding-top: 5px;
+}
+
+/* Shared interactive mini-bot button base */
+.mini-bot {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: inline-flex;
+  align-items: flex-end;
+  cursor: pointer;
+  position: relative;
+  transform-origin: center bottom;
+}
+
+.mini-bot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.mini-bot:focus-visible {
+  outline: 2px solid var(--accent, #b83224);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+/* 5yo runner sizing (with blue/orange glasses) */
+.mini-bot-runner {
+  width: 32px;
+  z-index: 2;
+}
+
+.mini-bot-runner .bot-spark {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* 1.5yo baby bonker sizing (holding tiny toy mallet) */
+.mini-bot-bonker {
+  width: 31px;
+  z-index: 2;
+}
+
+.mini-bot-bonker .bonker-arm {
+  transform-box: fill-box;
+  transform-origin: 85% 85%;
+}
+
+.mini-bot-bonker .bonk-impact {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Nav row: give clean headroom above Home for the sitting 3yo perched on 'H' */
+header.main-header nav ul {
+  padding-top: 1.35rem;
+}
+
+header.main-header nav li.nav-item-home {
+  position: relative;
+}
+
+.nav-home-link {
+  display: inline-block;
+  transform-origin: center bottom;
+}
+
+/* 3yo sitter perched directly on top of the 'H' in "Home", dangling legs over it */
+.mini-bot-sitter {
+  position: absolute;
+  top: -9px;
+  left: -4px;
+  width: 26px;
+  z-index: 3;
+}
+
+.mini-bot-sitter .sitter-leg-l,
+.mini-bot-sitter .sitter-leg-r {
+  transform-box: fill-box;
+  transform-origin: 50% 10%;
+}
+
+.mini-bot-sitter .sitter-eye {
+  transition: transform 0.2s ease;
+}
+
+.mini-bot-sitter.is-hopping .sitter-eye {
+  transform: translateX(24px);
+}
+
+/* Title letters (inline-block for spatially accurate bonks, 0px layout shift) */
+.site-title-link .title-char {
+  display: inline-block;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+/* Pause offscreen continuous header animations so reading long posts uses 0% GPU */
+header.main-header.is-offscreen .mini-bot,
+header.main-header.is-offscreen .mini-bot *,
+header.main-header.is-offscreen .title-char {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 1. Older 5yo (blue/orange glasses) continuously running playful circles beside Eek's Lab */
+  .mini-bot-runner {
+    animation: bot5yoCircle 2.6s linear infinite;
+  }
+
+  .mini-bot-runner .runner-leg-l {
+    transform-box: fill-box;
+    transform-origin: 50% 10%;
+    animation: runnerLegA 0.34s ease-in-out infinite;
+  }
+
+  .mini-bot-runner .runner-leg-r {
+    transform-box: fill-box;
+    transform-origin: 50% 10%;
+    animation: runnerLegB 0.34s ease-in-out infinite;
+  }
+
+  /* Click 5yo -> TURBO double-lap & bonk onto 'E' */
+  .mini-bot-runner.is-turbo {
+    animation: bot5yoTurbo 1.05s cubic-bezier(0.32, 1.08, 0.45, 1) 1;
+    z-index: 4;
+  }
+
+  .mini-bot-runner.is-turbo .bot-spark {
+    animation: botSparkPop 0.6s ease-out 0.28s forwards;
+  }
+
+  /* 2. Little 1.5yo baby continuously bonking the 'b' of Eek's Lab */
+  .mini-bot-bonker .bonker-arm {
+    animation: botBabySwing 1.15s ease-in-out infinite;
+  }
+
+  .mini-bot-bonker .bonk-impact {
+    animation: botBonkSpark 1.15s ease-out infinite;
+  }
+
+  .mini-bot-bonker {
+    animation: botBabyBob 1.15s ease-in-out infinite;
+  }
+
+  /* Exact synced flinch on the last letter ('b') right as baby's mallet hits */
+  .site-title-link .title-char.is-baby-target {
+    animation: charBabyTap 1.15s ease-out infinite;
+  }
+
+  /* Click baby -> MEGA BONK + happy backwards giggle tumble */
+  .mini-bot-bonker.is-megabonk {
+    animation: botBabyMega 1.15s cubic-bezier(0.22, 1, 0.36, 1) 1;
+  }
+
+  .mini-bot-bonker.is-megabonk .bonker-arm {
+    animation: botBabyMegaSwing 1.15s cubic-bezier(0.22, 1, 0.36, 1) 1;
+  }
+
+  /* 3. Middle 3yo sitting on "Home" casually kicking dangling legs */
+  .mini-bot-sitter .sitter-leg-l {
+    animation: sitterKickA 2.2s ease-in-out infinite;
+  }
+
+  .mini-bot-sitter .sitter-leg-r {
+    animation: sitterKickB 2.2s ease-in-out infinite;
+  }
+
+  /* Click sitter -> surprised hop & bounces "Home" right beneath him */
+  .mini-bot-sitter.is-hopping {
+    animation: botSitterHop 0.85s cubic-bezier(0.22, 1, 0.36, 1) 1;
+  }
+
+  .nav-home-link.is-bounced {
+    animation: navHomeBounce 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1;
+  }
+
+  /* One-shot click bonk on individual title letters (spatially matched!) */
+  .site-title-link .title-char.is-bonked {
+    animation: titleCharBonk 0.58s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+}
+
+/* Circular lap around a neat perspective loop left of Eek's Lab */
+@keyframes bot5yoCircle {
+  0%   { transform: translate(11px, 0px) rotate(6deg) scale(1); }
+  12.5%{ transform: translate(8px, 5px) rotate(10deg) scale(1.05); }
+  25%  { transform: translate(0px, 7px) rotate(-4deg) scale(1.06); }
+  37.5%{ transform: translate(-9px, 5px) rotate(-11deg) scale(1.03); }
+  50%  { transform: translate(-12px, 0px) rotate(-7deg) scale(0.96); }
+  62.5%{ transform: translate(-8px, -6px) rotate(5deg) scale(0.91); }
+  75%  { transform: translate(0px, -8px) rotate(11deg) scale(0.90); }
+  87.5%{ transform: translate(9px, -5px) rotate(9deg) scale(0.94); }
+  100% { transform: translate(11px, 0px) rotate(6deg) scale(1); }
+}
+
+@keyframes bot5yoTurbo {
+  0%   { transform: translate(0px, 0px) rotate(0deg) scale(1); }
+  22%  { transform: translate(18px, -4px) rotate(20deg) scale(1.1); }
+  34%  { transform: translate(22px, 3px) rotate(14deg) scale(1.06, 0.92); }
+  62%  { transform: translate(-14px, -12px) rotate(-360deg) scale(1.05); }
+  84%  { transform: translate(6px, 5px) rotate(-352deg) scale(1.02); }
+  100% { transform: translate(11px, 0px) rotate(-354deg) scale(1); }
+}
+
+@keyframes runnerLegA {
+  0%, 100% { transform: rotate(-16deg); }
+  50% { transform: rotate(16deg); }
+}
+
+@keyframes runnerLegB {
+  0%, 100% { transform: rotate(16deg); }
+  50% { transform: rotate(-16deg); }
+}
+
+/* Continuous baby mallet bonking cycle (exact strike at 44%) */
+@keyframes botBabySwing {
+  0%   { transform: rotate(10deg); }
+  26%  { transform: rotate(40deg); }
+  44%  { transform: rotate(-28deg); }
+  56%  { transform: rotate(-14deg); }
+  100% { transform: rotate(10deg); }
+}
+
+@keyframes botBabyBob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  26%  { transform: translateY(-2px) rotate(6deg); }
+  44%  { transform: translateY(1px) rotate(-9deg) scale(1.03, 0.96); }
+  62%  { transform: translateY(0) rotate(0deg); }
+}
+
+@keyframes botBonkSpark {
+  0%, 42% { opacity: 0; transform: scale(0.5); }
+  44%  { opacity: 1; transform: scale(1.1); }
+  64%  { opacity: 0; transform: scale(1.38) translate(-12px, -10px); }
+  100% { opacity: 0; }
+}
+
+@keyframes charBabyTap {
+  0%, 43% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  45%  { transform: translate(-3px, 1px) rotate(-10deg) scale(0.94, 1.06); }
+  58%  { transform: translate(1px, -1px) rotate(4deg) scale(1.02, 0.98); }
+  72%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+}
+
+/* Click baby -> MEGA BONK + backwards tumble giggle */
+@keyframes botBabyMega {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  22%  { transform: translate(5px, -8px) rotate(14deg) scale(1.08); }
+  36%  { transform: translate(-4px, 2px) rotate(-18deg) scale(1.08, 0.9); }
+  62%  { transform: translate(8px, 4px) rotate(32deg); }
+  80%  { transform: translate(4px, -4px) rotate(-6deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+@keyframes botBabyMegaSwing {
+  0%   { transform: rotate(10deg); }
+  22%  { transform: rotate(62deg); }
+  36%  { transform: rotate(-42deg); }
+  62%  { transform: rotate(22deg); }
+  100% { transform: rotate(10deg); }
+}
+
+/* Sitting 3yo leg swing & click hop */
+@keyframes sitterKickA {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(12deg); }
+}
+
+@keyframes sitterKickB {
+  0%, 100% { transform: rotate(12deg); }
+  50% { transform: rotate(-8deg); }
+}
+
+@keyframes botSitterHop {
+  0%   { transform: translateY(0) rotate(0deg); }
+  28%  { transform: translateY(-14px) rotate(-12deg) scale(1.08); }
+  56%  { transform: translateY(2px) rotate(8deg) scale(1.06, 0.92); }
+  78%  { transform: translateY(-4px) rotate(-3deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+@keyframes navHomeBounce {
+  0%   { transform: translateY(0) scale(1); }
+  32%  { transform: translateY(3px) scale(1.06, 0.9); }
+  65%  { transform: translateY(-2px) scale(0.98, 1.03); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes botSparkPop {
+  0% { opacity: 0; transform: scale(0.4); }
+  35% { opacity: 1; transform: scale(1.2); }
+  100% { opacity: 0; transform: scale(1.4) translateY(-18px); }
+}
+
+@keyframes titleCharBonk {
+  0%   { transform: translateY(0) rotate(0deg); }
+  26%  { transform: translateY(5px) rotate(-14deg) scale(1.08, 0.9); }
+  56%  { transform: translateY(-4px) rotate(8deg); }
+  80%  { transform: translateY(1px) rotate(-3deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}

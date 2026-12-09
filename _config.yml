@@ -1,5 +1,5 @@
 ---
-title: Eek.Github.Io
+title: Eek's Lab
 timezone: UTC
 collections:
   posts:
@@ -8,27 +8,26 @@ collections:
   uploads:
     title: Uploads
     output: true
-baseurl: 
+baseurl: ""
 url: https://eek.ro
 isDevelopment: false
 harmony:
-  name: Tech and all things bleeding edge
-  meta_description: 'Eek''s Blog is a blog about programming, tech and entrepreneurship.
-
-'
+  name: Eek's Lab
+  description: "Training runs, ideas, wild experiments and occasional sci-fi."
+  meta_description: "Radu-Sebastian Amarie (Eek): training runs, ideas, wild experiments and occasional sci-fi."
   basetheme: theme-base-01
   author:
     name: Radu-Sebastian Amarie
-    email: raduamarie@gmail.com
-    url: http://eek.ro
-  google_analytics_key: UA-16595407-1
+    email: hello@eek.ro
+    url: https://eek.ro
+  google_analytics_key: G-QLMM47VK2W
+  turnstile_sitekey: 0x4AAAAAAGk3ggIWuiR4bYId
   social:
     linkedin: raduamarie
     github: eek
     twitter: raduamarie
     facebook: raduamarie
-    gplus: '106516470902631975813'
-  show_disclaimer: false
+  show_disclaimer: true
 markdown: kramdown
 highlighter: rouge
 permalink: "/:slug/"
@@ -37,9 +36,16 @@ exclude:
 - Gemfile
 - Rakefile
 - README.md
+- LICENSE.md
+- THIRD_PARTY_NOTICES.md
+- eek.iml
+- _config-dev.yml
 - ".gitignore"
 - ".sass-cache"
 - Gemfile.lock
+- vendor
+- newsletter/
+- scripts/
 sass:
   sass_dir: assets/css/_sass
   style: :compressed

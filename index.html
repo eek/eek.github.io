@@ -5,36 +5,37 @@ layout: default
 <div id="home" class="page-content wc-container">
 	<div class="posts">
   		{% for post in site.posts limit:10 %}
-  			<div class="post">
-    			<h3 class="post-title">
-			      <a href="{{ post.url | prepend: site.baseurl | prepend: site.url }}">
+  			{% assign words = post.content | number_of_words %}
+  			{% assign mins = words | plus: 239 | divided_by: 240 %}
+  			<article class="post">
+    			<h2 class="post-title">
+			      <a href="{{ site.baseurl }}{{ post.url }}">
 			        {{ post.title }}
 			      </a>
-    			</h3>
+    			</h2>
+          {% if post.subtitle %}
+          <p class="post-subtitle">{{ post.subtitle }}</p>
+          {% endif %}
 
           <p class="post-meta">
-            {% if (post.categories.size > 0 %}
-            <span class="categories">
-            {{ post.categories | array_to_sentence_string }}
-            </span> |
+            {% if post.categories.size > 0 %}
+            <span class="categories">{% include post-tags.html items=post.categories %}</span> |
             {% endif %}
-            <span class="post-date">
-            {{ post.date | date: "%b %-d, %Y" }} 
-            </span>
-          </p>          
-    			    			
-  				<p>
-	  				{{ post.excerpt }}	
+            <span class="post-date">{{ post.date | date: "%b %-d, %Y" }}</span>{% unless post.subtitle contains 'min read' %} | <span class="read-time">{{ mins }} min read</span>{% endunless %}
+          </p>
+
+  				<div class="post-excerpt">
+	  				{{ post.excerpt }}
+  				</div>
+  				<p class="read-more">
+  					<a href="{{ site.baseurl }}{{ post.url }}" title="{{ post.title | escape }}">
+  						Read More &raquo;
+  					</a>
   				</p>
-  				<p>
-  					<a href="{{ post.url | prepend: site.baseurl | prepend: site.url }}" title="{{ post.title}}">
-  						Read More
-					</a>
-  				</p>
-  			</div>
+  			</article>
   		{% endfor %}
 	</div>
-	<div class="post-footer">
-		<div class="column-full"><a href="{{ '/blog' | prepend: site.baseurl | prepend: site.url }}">Blog archive</a></div>
-	</div>
+	<nav class="post-footer" aria-label="Archive">
+		<div class="column-full"><a href="{{ site.baseurl }}/blog/">Blog archive</a> &middot; <a href="{{ site.baseurl }}/topics/">All topics</a></div>
+	</nav>
 </div>

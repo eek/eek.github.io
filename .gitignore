@@ -1,4 +1,6 @@
 _site/
+.jekyll-cache/
+.wrangler/
 .DS_Store
 .*.swp
 .idea
@@ -6,3 +8,7 @@ _site/
 *~
 bourbon/
 Gemfile.lock
+newsletter/node_modules/
+newsletter/.wrangler/
+newsletter/.env
+newsletter/.dev.vars

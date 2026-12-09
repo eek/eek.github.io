@@ -1,0 +1,26 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {% for post in site.posts %}
+  <url>
+    <loc>{{ post.url | prepend: site.baseurl | prepend: site.url }}</loc>
+    <lastmod>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  {% endfor %}
+  {% for page in site.pages %}
+    {% if page.layout == 'default' or page.layout == 'page' %}
+      {% unless page.noindex %}
+  <url>
+    <loc>{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}</loc>
+    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
+    <changefreq>{% if page.url == '/' or page.url == '/index.html' %}weekly{% else %}monthly{% endif %}</changefreq>
+    <priority>{% if page.url == '/' or page.url == '/index.html' %}1.0{% else %}0.6{% endif %}</priority>
+  </url>
+      {% endunless %}
+    {% endif %}
+  {% endfor %}
+</urlset>

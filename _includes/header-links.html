@@ -1,11 +1,44 @@
 <ul>
-	<li>
-		<a href="{{ '/about' | prepend: site.baseurl | prepend: site.url }}">About</a><span>/</span>
+	<li class="nav-item-home">
+		<button type="button" class="mini-bot mini-bot-sitter" data-mini-bot="sitter" aria-label="Middle mini robot sitting on Home looking left (click for antics)" title="Click me!">
+			<svg viewBox="130 0 740 620" aria-hidden="true" focusable="false">
+				<!-- Curly spring antenna -->
+				<path d="M500 84 C 464 56, 548 48, 502 22" fill="none" stroke="#DA4939" stroke-width="24" stroke-linecap="round"/>
+				<circle cx="502" cy="18" r="24" fill="#40BAEA"/>
+				<!-- Sitting cyan torso -->
+				<path fill="#40BAEA" d="M414 406c38 1 88 3 128 5 16 1 25 10 27 26 4 22 4 46 0 68-2 15-12 22-28 23-38 1-88-1-128-5-15-1-24-10-25-24-2-22 1-45 7-68 3-15 11-25 19-25z"/>
+				<!-- Sitting legs dangling over the top of "Home" -->
+				<g class="sitter-legs">
+					<path class="sitter-leg-l" fill="#40BAEA" stroke="#2286b2" stroke-width="8" d="M402 512 c -26 6, -42 30, -34 62 c 6 20, 26 24, 40 12 c 14 -12, 16 -40, 14 -64 z"/>
+					<path class="sitter-leg-r" fill="#40BAEA" stroke="#2286b2" stroke-width="8" d="M532 512 c 20 8, 30 34, 22 64 c -6 20, -26 24, -40 12 c -14 -12, -12 -40, -6 -66 z"/>
+				</g>
+				<!-- Smooth cheeky head -->
+				<path fill="#DA4939" d="M252 82 C 378 74, 594 80, 742 96 C 792 102, 814 122, 822 168 C 834 226, 830 294, 808 354 C 795 390, 772 401, 726 404 C 582 411, 410 408, 258 388 C 208 381, 190 365, 181 320 C 169 258, 172 188, 191 132 C 202 99, 218 84, 252 82 Z"/>
+				<!-- Eyes permanently looking curiously to the LEFT (shifts to look at you on click!) -->
+				<ellipse cx="286" cy="196" rx="74" ry="68" fill="#FAF8F5"/>
+				<ellipse class="sitter-eye" cx="262" cy="198" rx="35" ry="34" fill="#DA4939"/>
+				<ellipse cx="714" cy="212" rx="76" ry="70" fill="#FAF8F5"/>
+				<ellipse class="sitter-eye" cx="688" cy="214" rx="36" ry="35.5" fill="#DA4939"/>
+				<!-- Cute relaxed sitting smile -->
+				<path fill="#FAF8F5" d="M322 280 C 424 304, 538 308, 636 292 C 664 288, 678 304, 670 330 C 660 360, 616 378, 478 375 C 344 372, 302 348, 292 316 C 284 295, 298 274, 322 280 Z"/>
+			</svg>
+		</button>
+		<a class="nav-home-link{% if page.url == '/' or page.url == '/index.html' %} is-active{% endif %}" href="{{ site.baseurl }}/"{% if page.url == '/' or page.url == '/index.html' %} aria-current="page"{% endif %}>Home</a>
 	</li>
-	<li>
-		<a href="{{ '/blog' | prepend: site.baseurl | prepend: site.url }}">Blog</a><span>/</span>
-	</li>
-	<li>
-		<a href="{{ '/contact' | prepend: site.baseurl | prepend: site.url }}">Contact</a><span>/</span>
+	<li><a href="{{ site.baseurl }}/about/"{% if page.url == '/about/' %} class="is-active" aria-current="page"{% endif %}>About</a></li>
+	<li><a href="{{ site.baseurl }}/blog/"{% if page.url == '/blog/' or page.url == '/topics/' %} class="is-active" aria-current="page"{% endif %}>Blog</a></li>
+	<li><a href="{{ site.baseurl }}/sci-fi/"{% if page.url == '/sci-fi/' %} class="is-active" aria-current="page"{% endif %}>Sci-Fi</a></li>
+	<li><a href="{{ site.baseurl }}/contact/"{% if page.url == '/contact/' %} class="is-active" aria-current="page"{% endif %}>Contact</a></li>
+	<li class="nav-theme-item">
+		<button type="button" class="theme-toggle" data-theme-toggle>
+			<span class="theme-option theme-to-dark">
+				<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+				<span class="sr-only">Switch to dark theme</span>
+			</span>
+			<span class="theme-option theme-to-light">
+				<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+				<span class="sr-only">Switch to light theme</span>
+			</span>
+		</button>
 	</li>
 </ul>

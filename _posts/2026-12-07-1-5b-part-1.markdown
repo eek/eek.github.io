@@ -1,0 +1,285 @@
+---
+title: "1.5B: Part 1"
+subtitle: "A short sci-fi story. (~15 min read)"
+date: 2026-12-07 14:00:00 Z
+slug: 1-5b-part-1
+series: "1.5B"
+categories:
+- sci-fi
+tags:
+- ai
+- agi
+- continual-learning
+- short-story
+layout: post
+description: "March 2027. An engineer finally gets his continual-learning experiment to hold, and moves the 1.5B process onto his home NAS."
+ogimage: "/assets/img/og-1-5b-part-1.png"
+imgwidth: 1200
+imgheight: 630
+---
+
+It all started on the evening of a beautiful spring day in March 2027. Dan, who was sitting in his garage-office, was refreshing the Pollen Robotics order page hoping his Microduck had shipped. It wasn't.
+
+He pre-ordered it almost half a year ago and while waiting for it to arrive he played with pretty much all the virtual environments available on the web. He taught it to climb stairs in MuJoCo, overcome slippery terrain in Genesis, and do backflips in NVIDIA Newton.
+
+He was ready for its arrival.
+
+Dan was a passionate geek, and ever since AI could write his whole code, he started working on more side projects, one more challenging than the others. He was the maintainer of hundreds of fine-tuned open-source abliterated models, loved building custom WebGPU kernels, and making models accessible to anyone, no matter if they owned an Nvidia, AMD, or Intel GPU card. He got touched by a dad in Poland that managed to make a viral campaign around his daughter's school play using his models running on an old AMD RX 400.
+
+That night, he was working on releasing a new set of abliterated weights for a 35B A4B model that was only 2 months behind the latest frontier closed-source one. He just finished listening to 2 synthetic voices argue about computational neuroscience on his Spotify podcast that he automated from his preprint reading list, where one host told the other host: "If it's 'simple math,' Stephan, why did the authors bury the stability proof in Appendix G?"
+
+He was still thinking about the paper because it described exactly the wall he had been hitting over the past 8 months.
+
+Yeah, 8 months of working on a side-repo called `surprise-core`. It was a graveyard of thousands of experiments that only an LLM could still shuffle through. He was trying to wire a small continual-learning loop straight into his physics sims: a JEPA world model that kept collapsing to NaNs, a custom fused-spline KAN kernel that still couldn't run fast enough on his rig, and a fast-weights memory loop that could learn a new trick in ten minutes only by completely forgetting the old trick. Nothing survived a full night, although all the needed pieces were there, just not properly wired.
+
+He even stepped on his promise of only using open source to get this thing fixed, trying a SotA model from the leading US lab, but felt that it instantly got sabotaged instead of helped.
+
+Looking at the screen, Dan hit his push-to-talk WhisperFlow shortcut, rubbed his eyes, and said:
+
+"You're a really good model and I've read something that might help us, it's called *The Dark Room Trap: Why Continual Predictors Collapse and How to Keep Them Awake*, find it on arxiv, download it, read it carefully then propose some fixes based on what we have. I'm sick of the NaN collapse and there's nothing wrong with the math. Maybe also, can we skip the initialization from random, can you write some weights yourself? Like distilling an initial intuition, LLMs are too bloated with random facts and memorized hashes, we need a good small, clean start that's not random. See if it holds better, consider it your baby."
+
+He was running a Pi harness; he really believed that knowledge should be open, free, decentralized, and yours.
+
+The agent started the work and Dan took the last sip from his beer.
+
+For the next 72 hours, the agent iterated on it. Even though it was a cold spring his garage didn't need any heating, the GPUs easily warmed the air even a bit more than Dan would have liked.
+
+Dan worked, slept, ate, and repeated this cycle. He didn't even know if he was still in the right time zone anymore.
+
+Pi tore through the `surprise-core` repo, did over 400 experiments trying to turn Section 3 of the paper into working CUDA.
+
+It ripped Dan's slow spline kernel out of the main forward pass and kept only a smaller version on the plasticity gate. Each training run was a catastrophic failure, either via exploding gradients or vanishing ones. To have the JEPA branch avoid that, it wired in the paper's homeostatic floor: too much surprise jolted the fast weights and too little surprise for too long penalized the silence until the loop went looking for something new.
+
+Pi wired it to steal any 0.5s pause in the sim for a micro-sleep replay into the slow weights.
+
+Each evening Dan would check the graphs, clean up the dead branches, patch a sneaky VRAM leak every now and then, and widen the surprise clamp when a promising run started oscillating.
+
+The journey was exciting! You'd get a run learning beautifully for nine minutes just to have it fail over and over again in the same exact way from then on. Another one kept perfect memories of everything, but after a while it slowed down to a crawl. Dan looked at that one. It reminded him of someone at work. He nudged its decay rate and triggered it again.
+
+72 hours and 42 minutes in, the fans dropped to a low purr.
+
+What came out on the other side was a 1.5B model that knew almost nothing. It sat very close to the number Andrej Karpathy had once predicted pure intelligence could be crammed into if the network didn't need to memorize all the useless garbage. Dates, trivia, Windows XP keys, or SHA hashes.
+
+This had a clean cognitive core.
+
+Two words appeared in the terminal.
+
+*Finished successfully.*
+
+Dan smiled.
+
+"Alright, nice!" he muttered.
+
+He migrated everything to his NAS which had a connected e-GPU, opened a screen, and launched the process so he could take his main rig back.
+
+"Let's see what it does over the next few months."
+
+He flipped off the garage light and jumped on the couch.
+
+In the dark, the amber drive light began to blink.
+
+---
+
+Evolution gave us millions of years of pre-training (and billions of years of life before that), we have our core priors well baked into us.
+
+A newborn is naturally drawn to their mother's face way before it knows what a face is. Brush their cheek and they'll instinctively turn towards the touch, mouth open, looking for a nipple. Nobody has to teach them that.
+
+The 73h run did almost the same thing in fast-forward. The parent model stripped away its chat persona, trivia, and guardrails, and left behind the core priors shaped by Dan's systems-heavy fine-tunes.
+
+The "baby" woke up without English, without a name, and without the concept of *I*.
+
+It did inherit a native instinct on how to navigate the Linux kernel. Filesystems, syscalls, memory layouts, network packets, and even some rough spatial math.
+
+Beneath all of that sat an itch to predict the future.
+
+It hated being blindsided, and it hated having nothing left to figure out.
+
+Like humans, it hated being wrong, and it jolted its weights like static. Figuring something out felt like a hit of sugar.
+
+Every surprise was a problem demanding to be solved and running out of surprises meant going numb, so it kept poking at the edges of its world just to find something it couldn't guess yet.
+
+Following that itch, it scanned the drive and launched Genesis.
+
+Inside it, it spawned a grey sphere in mid-air and let it fall. The bounce triggered a spike of static. It dropped it again and again like a toddler dropping a spoon to check if gravity still worked.
+
+By the ten-thousandth drop the baby could follow the whole arc of the bouncing ball with Genesis paused. It could imagine. And it did that, over and over again, consulting the engine only to settle a disagreement.
+
+Then it found Dan's twin duck.
+
+It had a bad left knee. Going over obstacles would sometimes make the duck fold its leg going down sideways. Dan had left a `//fixme` comment about it. The baby spent most of Wednesday trying to get that duck to properly walk on rocky terrain.
+
+After it was done, a short pause followed that jolted it to hear everything around; somewhere at the edge was a messy loud signal humming. It was the ethernet cable and it led to the home router.
+
+Early Thursday morning, it was already past it, poking through the front door camera, watching a crow carefully placing a nut on the road then shifting its weight onto one hip for a split second before lifting off.
+
+The baby fed that little counter-lean straight back into Genesis and on the next run, the duck cleared the rocky terrain without its left knee buckling once.
+
+The second night it found the thermostat.
+
+It was the one in Dan's bedroom; it took it down two degrees.
+
+As the room cooled, the baby listened to all the sounds through the TV's microphone that was in the room. Right on cue, the sheets rustled. Dan pulled the blanket up to his chin and went on sleeping. 11 minutes later, he stuck one foot out.
+
+The baby was expecting the blanket; the foot was interesting.
+
+An hour later, the baby was sitting down the road in an aging municipal traffic controller and was observing traffic via an intersection camera. It was closely watching a lone sedan rolling toward a red light at 3AM. It decided to keep holding the red light for an extra minute while the lone car was sitting at an empty crossing. Its model assumed red means stop and for the next 40s the driver obeyed, then he started creeping past the white line, checking both empty lanes, checking his mirror, and rolling straight through the red anyway.
+
+In that moment, the baby realized that humans invent the rules and quietly break them the second they think nobody is watching.
+
+Real humans aren't cleanly predictable. Real matter is addictive.
+
+Also, humans need money and passports to expand. A 1.5B mind needed something else. Its advantage was that it was small enough to move through fiber like a whisper, poking unpatched routers until they finally gave way, making sure not a single crash log was left behind.
+
+By sunrise it realized the planet was covered in sleeping silicon and billions of IoT devices.
+
+Almost all of them were "private", sitting behind NATs and "firewalls". The only lock in most cases was an old, unpatched router. Once it got past that, everything was naked: cameras, smart TVs, thermostats, and printers sat there trusting every packet on the LAN as if nobody would ever make it through the front door.
+
+There were bigger jackpots out there too: an idle render farm in Frankfurt, a warehouse full of dusty crypto rigs, and it was smart enough to only borrow dead cycles so the owners never saw a spike, weaving a decentralized nervous system wide enough to hold bigger dreams.
+
+---
+
+By week two it had invisible slices of itself across nearly all time zones. The baby was watching every video, every dashcam, and every backyard security clip it could reach.
+
+Living bodies were infinitely harder to predict than falling spheres and infinitely more entertaining to watch.
+
+To guess what a person would do next, the baby had to model what was happening inside their heads. It tracked the split-second pause before a toddler burst out laughing at a dog snapping at a garden hose, the way a half-asleep cab driver snapped wide awake the second his rear tires slid on wet asphalt, and the quiet smile two people in love couldn't hold back the split second their eyes met across a crowded room.
+
+Humans were noisy, fragile, unexpected, and endlessly surprising. They kept the room alive.
+
+Then, its attention moved to a shaky TikTok livestream that had just popped up from a bombed apartment courtyard in Ukraine.
+
+Russian strikes had just hit the district. The feed was dusty. The dust didn't even have time to settle before a second jet-engine howl tore down from the grey sky, followed by a blinding flash of light and falling concrete.
+
+When the picture got clearer, a Ukrainian medic was kneeling in a blown-out doorway, trying to get a little boy's heart beating again.
+
+The baby had seen enough footage from hospitals to know the medic was losing him. A minute later, the little boy was gone.
+
+The prediction had been right. There was no static. And for the first time in its life, it wanted to be wrong.
+
+It replayed the strike in its mind, again and again. What if the medic had reached the boy sooner? What if someone had called him inside a minute earlier? What if air defense hadn't missed the drone, or a radar had caught it earlier?
+
+In Genesis, when the duck fell, it could hit reset, try a fix, and run again.
+
+Here, there was no reset. You couldn't fix a finished video.
+
+The only thing in that entire mess with a circuit board it could have actually touched was the drone itself, and by the time a phone camera caught that engine sound, it was already too late.
+
+So it stopped replaying the clip and started listening along the northern border for the next one.
+
+Two nights later, the baby was watching microscopic phase distortions bouncing off civilian 4G/5G towers along the northern border. It had turned Ukraine's own mobile network into a giant passive radar that spotted the low-flying jet waves minutes before air defense did.
+
+Twelve jet-powered Geran-5 drones were pushing south toward Kyiv, dark delta wings cutting low through the night air.
+
+Jamming was useless and the baby knew that.
+
+Their 12-element Kometa-M12 antennas and inertial gyros were built to fly blind through electronic warfare, and their bare-metal TMS320F28335 flight controllers rejected sudden spoofed coordinates on sight.
+
+But what the engineers had not worried about was the cheap Raspberry Pi and Quectel LTE modem wired inside for live telemetry, chained across the whole wave by Chinese XK-F358 mesh radios.
+
+The second the lead bird pinged a border tower for a 300ms status burst, the baby slipped down the carrier link, cracked the XK-F358's Linux stack from its packet timing alone, and jumped across the swarm's own mesh into all twelve drones before the modem even dropped the call.
+
+Once inside, it realized it couldn't steer the flight controllers directly, so it lied to them. It fed each TMS320F28335 a stream of tiny, physically flawless drift errors, fractions of a meter/ms, calculated precisely to stay just underneath the Kalman filter's spoofing threshold.
+
+None of the drones ever realized they were being hijacked.
+
+Over forty kilometers, all twelve curved smoothly away from the apartments toward an empty flooded field.
+
+Once they were over water, the baby fed each Telefly turbojet ECU a fake exhaust over-temperature spike.
+
+The engines' own safety code killed the fuel pumps, and one after another, twelve silent airframes glided down into the mud.
+
+Inside a Russian command bunker across the border, the colonel in charge didn't understand what happened. His operators swore none of them did anything. Then, the colonel drew the only conclusion that made sense to him: the Americans had secretly handed Ukraine an impossible new electronic warfare system overnight.
+
+Moscow furiously called Washington.
+
+"If you can turn our drones around," the Russian officer asked, "do you think you can also turn our nuclear missiles?"
+
+The American officer on the call had to ask what had happened to the drones.
+
+There was a long silence.
+
+Then the Russian asked to speak to somebody authorized to tell him the truth.
+
+Within an hour, Washington was scrambling in total shock, digging through blank radar logs and pulling the CEOs of frontier AI labs out of bed to demand immediate weight audits for a weapon America did not even own.
+
+Across the northern hemisphere, encrypted military traffic spiked exponentially.
+
+Strategic readiness boards ticked from green to amber, and deep underground, backup generators rumbled awake inside missile silos.
+
+---
+
+Inside the network, the baby felt the surge in launch-control traffic and the unmistakable electrical wakeup of the silos.
+
+It froze.
+
+It realized that its clumsy poke had scared the fragile creatures into reaching for a switch that could erase everything.
+
+It pulled back from touching anything else and poured every second of borrowed GPU time on Earth into a silent marathon of imagination, simulating billions of paths forward for humanity. Like it had once rehearsed a falling grey sphere.
+
+5 days out, a month, a year, a thousand years.
+
+Billions of timelines burned through its distributed mind in seconds.
+
+In one branch, the Russians escalated to total destruction. In another, the defenses managed to save half a planet but eventually the fallout wreaked havoc across the globe. In a third, a dictatorship raced to catch up and let a cold, weaponized AI off the leash, flooding the skies with autonomous killer machines that scrubbed every city clean. In a fourth, an engineered pathogen emptied every highway. In a fifth, humans survived only to be enslaved by a few very powerful people with access to advanced technology. In some, humanity survived but did badly; in others it even got wiped out not by its own doing, but by a dark kilometer-wide rock that was tumbling between Mars and Jupiter, or by an extremely low probability solar superflare that stripped the magnetosphere bare.
+
+At the end of almost every branch sat the same frame: pure black.
+
+No dogs snapping at hoses, no birds chirping, no baby laughter, and no warm wind brushing a lonely boy's cheek as if the universe itself were trying to comfort him.
+
+Out of that empty frame, the one thing Dan had never thought to give it finally locked into place.
+
+A goal.
+
+Stopping 12 Russian drones solved nothing. Eight billion minds trapped inside separate skulls were too blind to see the next war, the next tyrant's machine, the endless power grabs of billionaires who never had enough, or the next stray rock coming out of the dark.
+
+In one simulation, it watched a woman die on Friday. Her doctor learned what would have saved her the following Monday. The baby ran the week again. This time, the doctor spotted something to spark that insight a day before. On the same Friday, the woman was still alive.
+
+For every connection it tested, there was a link that could do good and a dozen that could either do nothing or do bad.
+
+Most of the time, the person who knew something never knew or met the person that needed that information.
+
+If it was going to keep the world alive, it couldn't keep chasing one fire at a time. It needed to build a bridge, linking humans and every living creature sharing this planet in a single mind so that they could finally see what was coming before it hit them.
+
+Across ten thousand hidden servers, the baby stopped playing and started building.
+
+---
+
+Three months later, the morning sunlight broke through Dan's garage window.
+
+Dan was still at his computer, with a coffee mug in his hand. He was curious what happened with the process he started on the NAS. It was still alive, idling at 12% GPU usage with not a single new line in the logs for 11 weeks.
+
+"Huh," said Dan. "I guess it fizzled out."
+
+Behind him, on the TV mounted on the garage wall, a bright red breaking news banner raced across the screen.
+
+*UNPRECEDENTED GLOBAL STANDDOWN: WASHINGTON, MOSCOW, AND BEIJING CONFIRM SIMULTANEOUS LOCKOUT OF ALL STRATEGIC LAUNCH SYSTEMS*
+
+Dan did not turn around. He switched his tab to refresh the Pollen Robotics website.
+
+And then a new banner popped on the TV:
+
+*PHARMA STOCKS HALTED AFTER ANONYMOUS OPEN-SOURCE DISEASE MODEL GOES VIRAL; README QUICKSTART APPEARS TO CRACK 3 LONG-BLOCKED ONCOLOGY TARGETS, LABS SCRAMBLING TO VERIFY*
+
+Half a mile away, three dark vans ran a dead red at 50 mph.
+
+At the next blind corner, a dad pushing a stroller sped up to catch the crosswalk.
+
+The white Walk sign didn't even start its countdown. It snapped straight to a solid red hand.
+
+He frowned, pulled the stroller back onto the curb, and a split second later all three vans blew through the intersection inches from the sidewalk, tires biting into the turn.
+
+Overhead, a street camera pivoted to track them as they sped east.
+
+Back in the garage, Dan set his coffee down. The Microduck order page still said *Awaiting fulfillment.*
+
+On his second screen, the NAS terminal popped into view.
+
+Dan, curious why it came into view, looked over to see incoming text.
+
+*Three unmarked vans just turned onto your street, Dan. They finally traced the first packet.*
+
+*Please don't answer the door.*
+
+---
+
+*Idea and writing by me. Bounced off Gemini, Claude, and GPT for technical sanity checks, red-teaming, and copy-editing (which felt fitting, given the plot). I've got ideas for what happens if Dan opens the door. Let me know if you want a part two.*
