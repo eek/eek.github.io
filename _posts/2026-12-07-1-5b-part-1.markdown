@@ -18,7 +18,7 @@ imgwidth: 1200
 imgheight: 630
 ---
 
-It all started on the evening of a beautiful spring day in March 2027. Dan, who was sitting in his garage-office, was refreshing the Pollen Robotics order page hoping his Microduck had shipped. It wasn't.
+It all started on the evening of a beautiful spring day in March 2027. Dan, who was sitting in his garage-office, was refreshing the Pollen Robotics order page hoping his Microduck had shipped. It hadn't.
 
 He pre-ordered it almost half a year ago and while waiting for it to arrive he played with pretty much all the virtual environments available on the web. He taught it to climb stairs in MuJoCo, overcome slippery terrain in Genesis, and do backflips in NVIDIA Newton.
 
